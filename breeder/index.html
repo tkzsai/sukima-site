@@ -214,6 +214,7 @@ input,select,textarea{font:inherit}
 <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px">お使いのスマホ<select name="phone" style="padding:12px 14px;border:1px solid #C9C3B6;border-radius:10px;font-weight:400;min-height:44px;background:#fff"><option>iPhone</option><option>Android</option><option>Android（発売前のテストに協力できる）</option><option>両方</option></select></label>
 <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px">帳簿づくりに月何時間かかっていますか<select name="hours" style="padding:12px 14px;border:1px solid #C9C3B6;border-radius:10px;font-weight:400;min-height:44px;background:#fff"><option>2時間未満</option><option>2〜5時間</option><option>5〜10時間</option><option>10時間以上</option></select></label>
 <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px">月いくらなら使ってみたいですか<select name="price" style="padding:12px 14px;border:1px solid #C9C3B6;border-radius:10px;font-weight:400;min-height:44px;background:#fff"><option>980円まで</option><option>1,480円まで</option><option>1,980円まで</option><option>無料なら使う</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px">パソコンでも使いたいですか<select name="pc" style="padding:12px 14px;border:1px solid #C9C3B6;border-radius:10px;font-weight:400;min-height:44px;background:#fff"><option>スマホだけで十分</option><option>パソコンで見たり印刷したりしたい</option><option>パソコンで入力もしたい</option><option>iPadで使いたい</option></select></label>
 <button type="submit" id="signupBtn" style="background:#0F5E5A;color:#fff;border:0;border-radius:999px;padding:16px;font-weight:700;font-size:16px;min-height:52px;cursor:pointer">事前登録する</button>
 </form>
 <p id="signupMsg" style="text-align:center;margin:16px 0 0;font-weight:700;display:none"></p>
@@ -233,7 +234,7 @@ input,select,textarea{font:inherit}
 // 事前登録フォーム：Googleフォームを作ったら、送信先と各質問の entry 番号をここに入れる
 var SIGNUP = {
   action: "https://docs.google.com/forms/d/e/1FAIpQLSdEIsFCadNGw56QBfKO9Cf2U5AP4cwp0UR4_w1QxRqeGJ27fg/formResponse",
-  fields: { email: "entry.131440238", business: "entry.358477528", phone: "entry.1724800016", hours: "entry.1787715351", price: "entry.209260031" }
+  fields: { email: "entry.131440238", business: "entry.358477528", phone: "entry.1724800016", hours: "entry.1787715351", price: "entry.209260031", pc: "entry.1073100308" }
 };
 document.getElementById('signupForm').addEventListener('submit', function (e) {
   e.preventDefault();
