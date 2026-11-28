@@ -74,9 +74,9 @@ iframe{width:100%;height:58vh;border:1px solid var(--line);border-radius:8px;bac
     <h1>すきま台帳 ブリーダーを、<wbr>ブラウザで<wbr>体験する</h1>
     <p>発売前の体験版です。実際のアプリと同じ法律のチェック（交配の年齢・回数、生後56日、マイクロチップ、健康診断の期限）と、同じ台帳の形を使っています。サンプルの犬猫で、次のことを試してみてください。</p>
     <ol>
-      <li><b>個体</b>：子犬「2026-A1」を開いて「販売」を記録 → 56日以内・マイクロチップ未装着で止まります。「2026-A2」はマイクロチップの登録期限が一覧に出ます</li>
+      <li><b>うちの子</b>：子犬「2026-A1」を開いて「販売」を記録 → 56日以内・マイクロチップ未装着で止まります。「2026-A2」はマイクロチップの登録期限が一覧に出ます</li>
       <li><b>繁殖</b>：「交配を記録」で雌に「モカ」を選ぶ → 7歳なので警告。交配日を1年後にすると8歳で不可に</li>
-      <li><b>販売時説明書</b>：子犬「2026-A2」で「販売時説明書を作成」→ 18項目が自動で埋まり、未記入（17番）だけ黄色に。購入者の署名を書くと説明書ができます</li>
+      <li><b>お迎えの説明書</b>：子犬「2026-A2」で「お迎えの説明書を作る」→ 18項目が自動で埋まり、未記入（17番）だけ黄色に。新しい飼い主さんの署名を書くと説明書ができます</li>
       <li><b>日次点検</b>：抜けている日が琥珀色で出ます。記録すると緑に</li>
       <li><b>台帳出力</b>：立入検査用の帳簿・繁殖台帳・点検台帳・定期報告集計をプレビュー</li>
     </ol>
@@ -84,7 +84,7 @@ iframe{width:100%;height:58vh;border:1px solid var(--line);border-radius:8px;bac
     <p style="margin-top:16px"><a href="../#signup" style="display:inline-block;background:var(--pri);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px">発売のお知らせを受け取る</a></p>
   </section>
   <div class="phone"><div class="app" id="app">
-    <div class="bar"><b id="title">個体</b><button class="lnk" data-act="settings">事業所情報</button></div>
+    <div class="bar"><b id="title">うちの子</b><button class="lnk" data-act="settings">事業所情報</button></div>
     <div class="main" id="main"></div>
     <nav class="tabs" id="tabs"></nav>
     <div class="sheet" id="sheet"><div class="panel">
@@ -568,7 +568,7 @@ const esc = (v) => v == null ? '' : String(v).replace(/[&<>"']/g, (c) => ({'&':'
 const today = C.todayStr();
 const KEY = 'animal-ledger-demo-v2';
 const SP = { dog: '犬', cat: '猫' };
-const DISP = { sold: '販売', transferred: '引渡し', lent: '貸出し', died: '死亡' };
+const DISP = { sold: '販売', transferred: '引渡し', lent: '貸出し', died: '永眠（死亡）' };
 
 function seed() {
   const pupBirth = C.addDays(today, -52);
@@ -632,7 +632,7 @@ const validDate = (v) => { try { C.parseDate(v); return true; } catch (e) { retu
 
 let tab = 'animals';
 const TABS = [
-  ['animals', '個体', '<path d="M12 21c4 0 7-2.5 7-5.5S16 10 12 10s-7 2.5-7 5.5S8 21 12 21Z"/><circle cx="5" cy="8" r="2"/><circle cx="19" cy="8" r="2"/><circle cx="9" cy="4" r="2"/><circle cx="15" cy="4" r="2"/>'],
+  ['animals', 'うちの子', '<path d="M12 21c4 0 7-2.5 7-5.5S16 10 12 10s-7 2.5-7 5.5S8 21 12 21Z"/><circle cx="5" cy="8" r="2"/><circle cx="19" cy="8" r="2"/><circle cx="9" cy="4" r="2"/><circle cx="15" cy="4" r="2"/>'],
   ['breeding', '繁殖', '<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/>'],
   ['daily', '日次点検', '<rect x="4" y="4" width="16" height="17" rx="2"/><path d="m8 12 3 3 5-6"/>'],
   ['export', '台帳出力', '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 13h6M10 17h6"/>'],
@@ -658,8 +658,8 @@ function viewAnimals() {
   const gone = S.animals.filter((a) => a.disposed_type && a.disposed_type !== 'lent');
   const card = (a) => `<button class="card" data-act="animal" data-id="${a.id}">${avatar(a)}<div style="flex:1"><div class="t">${esc(a.name)}（${a.sex === 'F' ? '♀' : '♂'}）${a.disposed_type ? ' ' + DISP[a.disposed_type] + (a.disposed_type === 'lent' ? '中' : '済') : ''}</div>
     <div class="s">${SP[a.species]}・${esc(a.breed)}・${esc(a.birth_date)}生</div>${alertsFor(a).map((t) => `<div class="w">! ${esc(t)}</div>`).join('')}</div></button>`;
-  return `<button class="btn" data-act="newAnimal">＋ 個体を登録</button>${list.map(card).join('') || '<p class="s">まだ個体がありません</p>'}
-    ${gone.length ? `<div class="h2">販売・死亡済み（5年保存）</div>${gone.map(card).join('')}` : ''}`;
+  return `<button class="btn" data-act="newAnimal">＋ 新しい子を登録</button>${list.map(card).join('') || '<p class="s">まだ登録された子はいません</p>'}
+    ${gone.length ? `<div class="h2">お迎え済み・お別れした子（記録は5年保存）</div>${gone.map(card).join('')}` : ''}`;
 }
 
 function viewBreeding() {
@@ -720,7 +720,7 @@ let photo = null;
 function newAnimalForm(pre) {
   pre = pre || {}; photo = null;
   const dam = pre.damId ? byId(pre.damId) : null;
-  openSheet(pre.damId ? '子を登録' : '個体を登録', `<div id="nerr"></div>
+  openSheet(pre.damId ? '生まれた子を登録' : '新しい子を登録', `<div id="nerr"></div>
     <label class="f">写真（撮影の代わりにファイル選択）<input type="file" accept="image/*" id="nphoto"></label>
     <span class="s">動物の種類</span>${chips('sp', dam ? dam.species : 'dog', [['dog', '犬'], ['cat', '猫']])}
     <label class="f">品種<input id="nbreed" value="${esc(dam ? dam.breed : '')}" placeholder="トイ・プードル"></label>
@@ -770,7 +770,7 @@ function animalSheet(id, mode, msg) {
     <div class="s">MC：${esc(a.microchip_no || '未入力')}　装着 ${esc(a.microchip_implanted_date || '—')}　登録 ${esc(a.microchip_registered_date || '—')}</div><div class="s">繁殖者：${esc(a.breeder_name)} ${esc(a.breeder_reg_no)}</div>
     <div class="s">所有開始：${esc(a.acquired_date)}　仕入先：${esc(a.source_name || '自家繁殖')}</div>
     ${dam || sire ? `<div class="s">母：${esc(dam ? dam.name : '—')}　父：${esc(sire ? sire.name : '—')}</div>` : ''}
-    ${a.breeding_retired_date ? `<div class="s">繁殖引退：${esc(a.breeding_retired_date)}</div>` : ''}
+    ${a.breeding_retired_date ? `<div class="s">繁殖を卒業：${esc(a.breeding_retired_date)}</div>` : ''}
     ${a.disposed_type ? `<div class="s"><b>${DISP[a.disposed_type]}：${esc(a.disposed_date)} ${esc(a.counterparty_name)} ${esc(a.death_cause)}</b></div>` : ''}</div></div>
     ${alertsFor(a).map((t) => `<div class="w">! ${esc(t)}</div>`).join('')}`;
   const exps = (S.explanations || []).filter((e) => e.animal_id === id).sort((x, y) => y.explained_on.localeCompare(x.explained_on));
@@ -782,11 +782,11 @@ function animalSheet(id, mode, msg) {
       <label class="f">相手方が関係法令に違反していないことの確認状況<input id="xlegal" placeholder="一般飼い主・身分証で本人確認"></label></div>
       <div id="xsold">${signed ? `<div class="note ok">✓ ${esc(signed.explained_on)} に ${esc(signed.buyer_name)} 様へ説明し、署名をもらっています</div>` : ''}<label class="tg">対面説明・現物確認を実施し、顧客の確認を得た<input type="checkbox" id="xexp" ${signed ? 'checked' : ''}></label><label class="f">販売を担当した者の氏名<input id="xstaff" value="${esc(signed ? signed.staff_name : '')}"></label></div>
       <div id="xlent" hidden><label class="f">貸出しの目的及び期間<input id="xlend"></label></div>
-      <div id="xdied" hidden><label class="f">死亡の原因<input id="xcause"></label></div>
+      <div id="xdied" hidden><label class="f">亡くなった原因（帳簿に記載します）<input id="xcause"></label></div>
       <button class="btn" data-act="saveDispose" data-id="${id}">記録する</button><button class="btn o" data-act="animal" data-id="${id}">キャンセル</button></div>`;
   } else if (mode === 'health') {
     body += `<div class="card"><label class="f">受診日<input id="hdate" type="date" value="${today}"></label><label class="f">獣医師・動物病院<input id="hvet" value="みどり動物病院"></label>
-      <label class="tg">繁殖に供する個体<input type="checkbox" id="hbr" ${a.sex === 'F' || a.sex === 'M' ? 'checked' : ''}></label><label class="tg">引き続き繁殖が可能と診断<input type="checkbox" id="hfit" checked></label>
+      <label class="tg">この子は繁殖をしている（繁殖してよいかも診断）<input type="checkbox" id="hbr" ${a.sex === 'F' || a.sex === 'M' ? 'checked' : ''}></label><label class="tg">引き続き繁殖が可能と診断<input type="checkbox" id="hfit" checked></label>
       <label class="f">メモ<input id="hnote"></label><button class="btn" data-act="saveHealth" data-id="${id}">記録する</button><button class="btn o" data-act="animal" data-id="${id}">キャンセル</button></div>`;
   } else if (mode === 'chip') {
     body += `<div class="card"><div id="cerr"></div><label class="f">マイクロチップ番号（15桁）<input id="cno" inputmode="numeric" maxlength="15" value="${esc(a.microchip_no || '')}"></label>
@@ -795,16 +795,16 @@ function animalSheet(id, mode, msg) {
       <p class="s">装着から30日以内、または販売の日のいずれか早い日までに登録が必要です</p>
       <button class="btn" data-act="saveChip" data-id="${id}">記録する</button><button class="btn o" data-act="animal" data-id="${id}">キャンセル</button></div>`;
   } else {
-    if (!a.disposed_type) body += `<button class="btn" data-act="explain" data-id="${id}">販売時説明書を作成（購入者の署名）</button>`;
-    if (!a.disposed_type || a.disposed_type === 'lent') body += `<button class="btn ${a.disposed_type ? '' : 'o'}" data-act="dispose" data-id="${id}">販売・引渡し・死亡などを記録</button>`;
+    if (!a.disposed_type) body += `<button class="btn" data-act="explain" data-id="${id}">お迎えの説明書を作る（新しい飼い主さんの署名）</button>`;
+    if (!a.disposed_type || a.disposed_type === 'lent') body += `<button class="btn ${a.disposed_type ? '' : 'o'}" data-act="dispose" data-id="${id}">お迎え（販売・引渡し）・お別れを記録</button>`;
     body += `<button class="btn o" data-act="health" data-id="${id}">健康診断を記録</button>`;
     if (!a.disposed_type) body += `<button class="btn o" data-act="chip" data-id="${id}">マイクロチップの装着・登録を記録</button>`;
-    if (a.sex === 'F' && !a.breeding_retired_date && !a.disposed_type) body += `<button class="btn o" data-act="retire" data-id="${id}">繁殖を引退させる</button>`;
+    if (a.sex === 'F' && !a.breeding_retired_date && !a.disposed_type) body += `<button class="btn o" data-act="retire" data-id="${id}">繁殖を卒業する（引退）</button>`;
   }
-  body += `<div class="h2">販売時説明書</div>${exps.map((e) => `<div class="card"><div class="t">${esc(e.explained_on)}　${esc(e.buyer_name)}</div><div class="s">${e.signature_svg ? '署名あり' : '署名なし'}　説明者：${esc(e.staff_name || '—')}</div><button class="btn o" data-act="showExp" data-id="${e.id}">説明書を表示</button></div>`).join('') || '<p class="s">まだありません</p>'}
+  body += `<div class="h2">お迎えの説明書</div>${exps.map((e) => `<div class="card"><div class="t">${esc(e.explained_on)}　${esc(e.buyer_name)}</div><div class="s">${e.signature_svg ? '署名あり' : '署名なし'}　説明者：${esc(e.staff_name || '—')}</div><button class="btn o" data-act="showExp" data-id="${e.id}">説明書を表示</button></div>`).join('') || '<p class="s">まだありません</p>'}
     <div class="h2">健康診断（年1回以上）</div>${hs.map((h) => `<div class="card"><div class="t">${esc(h.check_date)}</div><div class="s">${esc(h.vet_name)}${h.fit_for_breeding == null ? '' : h.fit_for_breeding ? '・繁殖可' : '・繁殖不可'} ${esc(h.note)}</div></div>`).join('') || '<p class="s">記録なし</p>'}
     <div class="h2">修正履歴</div>${logs.map((l) => `<div class="log">${esc(l.at.slice(0, 16).replace('T', ' '))} ${esc(l.action)}${l.after ? '：' + esc(Object.keys(l.after).slice(0, 4).join(', ')) : ''}</div>`).join('') || '<p class="s">サンプル登録時のまま</p>'}
-    <button class="btn d" data-act="delete" data-id="${id}" style="margin-top:18px">この個体を削除</button>`;
+    <button class="btn d" data-act="delete" data-id="${id}" style="margin-top:18px">この子の登録を取り消す（まちがえて登録したとき）</button>`;
   openSheet(a.name, body);
   if (mode === 'dispose') syncDispose();
 }
@@ -822,7 +822,7 @@ function saveDispose(id) {
   }
   if (t !== 'died' && !val('xname')) errs.push('相手方の氏名（名称）を入力してください');
   if (t === 'sold' && !$('xexp').checked) errs.push('対面説明・現物確認と顧客の確認（署名等）が必要です');
-  if (t === 'died' && !val('xcause')) errs.push('死亡の原因を入力してください');
+  if (t === 'died' && !val('xcause')) errs.push('亡くなった原因を入力してください（帳簿に必要です）');
   if (errs.length) { $('xerr').innerHTML = note('e', errs); $('xerr').scrollIntoView({ block: 'center' }); return; }
   const patch = { disposed_type: t, disposed_date: date, counterparty_name: t === 'died' ? null : val('xname'), counterparty_reg_no: t === 'died' ? null : val('xreg') || null,
     counterparty_legal_check: t === 'died' ? null : val('xlegal') || null, explanation_done: t === 'sold' ? 1 : null, staff_name: t === 'sold' ? val('xstaff') || null : null,
@@ -848,7 +848,7 @@ function explainSheet(id, editNo) {
   const a = byId(id), items = itemsFor(a), unf = C.unfilledItems(items);
   const keep = (k) => (document.getElementById(k) ? document.getElementById(k).value : expDraft[k] || '');
   ['ebuyer', 'eaddr', 'estaff', 'edate'].forEach((k) => (expDraft[k] = keep(k)));
-  openSheet('販売時説明書', `<p class="s">${esc(a.name)}（${esc(a.breed)}）の説明書です。品種共通の項目は「${esc(a.breed)}」の見本として保存され、次の子から自動で入ります。黄色は未記入です。</p>
+  openSheet('お迎えの説明書', `<p class="s">${esc(a.name)}（${esc(a.breed)}）の説明書です。品種共通の項目は「${esc(a.breed)}」の見本として保存され、次の子から自動で入ります。黄色は未記入です。</p>
     <div id="eerr"></div>
     ${items.map((it) => {
       const editable = PROFILE_FIELD[it.no] || ANIMAL_FIELD[it.no];
@@ -858,11 +858,11 @@ function explainSheet(id, editNo) {
         : `<div style="margin-top:4px;color:${miss ? 'var(--warn)' : 'inherit'}">${esc(it.content)}</div>${editable ? `<button class="lnk" data-act="editItem" data-id="${id}" data-no="${it.no}">編集</button>` : ''}`;
       return `<div class="card" id="item${it.no}"><div class="s">${it.no}. ${esc(it.title)}${PROFILE_FIELD[it.no] ? '（品種共通）' : ''}</div>${body}</div>`;
     }).join('')}
-    <div class="h2">購入者の確認</div>
+    <div class="h2">新しい飼い主さんの確認</div>
     <label class="f">説明日<input id="edate" type="date" value="${esc(expDraft.edate || today)}"></label>
     <label class="f">説明者（販売担当者）<input id="estaff" value="${esc(expDraft.estaff || '')}"></label>
-    <label class="f">購入者の氏名<input id="ebuyer" value="${esc(expDraft.ebuyer || '')}"></label>
-    <label class="f">購入者の住所<input id="eaddr" value="${esc(expDraft.eaddr || '')}"></label>
+    <label class="f">新しい飼い主さんのお名前（購入者）<input id="ebuyer" value="${esc(expDraft.ebuyer || '')}"></label>
+    <label class="f">新しい飼い主さんのご住所<input id="eaddr" value="${esc(expDraft.eaddr || '')}"></label>
     <span class="s">事業所で現物を確認し、上記の説明を受けたことの署名（指やマウスで書く）</span>
     <canvas id="sig" style="display:block;width:100%;height:150px;background:#fff;border:1px solid var(--line);border-radius:8px;touch-action:none;margin-top:4px"></canvas>
     <button class="lnk" data-act="clearSig" style="float:right">書き直す</button><div style="clear:both"></div>
@@ -886,22 +886,22 @@ function saveExplain(id) {
   const a = byId(id), items = itemsFor(a), errs = [];
   const unf = C.unfilledItems(items);
   if (unf.length) errs.push('未記入の項目があります：' + unf.join('、'));
-  if (!val('ebuyer')) errs.push('購入者の氏名を入力してください');
+  if (!val('ebuyer')) errs.push('新しい飼い主さんのお名前を入力してください');
   if (!validDate(val('edate'))) errs.push('説明日を入力してください');
-  if (!sigPaths.length) errs.push('購入者の署名をもらってください');
+  if (!sigPaths.length) errs.push('新しい飼い主さんに署名をもらってください');
   if (errs.length) { $('eerr').innerHTML = note('e', errs); $('sbody').scrollTop = 0; return; }
   const e = { id: nid(), animal_id: id, explained_on: val('edate'), buyer_name: val('ebuyer'), buyer_address: val('eaddr') || null, staff_name: val('estaff') || null,
     items_json: JSON.stringify(items), signature_svg: JSON.stringify({ w: sigSize.w, h: sigSize.h, d: sigPaths }), created_at: new Date().toISOString() };
   S.explanations = S.explanations || []; S.explanations.push(e); audit('explanations', e.id, 'insert', null, { buyer_name: e.buyer_name }); save(); render();
   expDraft = {};
-  showExplanation(e.id, '説明書を作成しました。アプリではこのPDFを購入者に渡し、控えを5年保存します。');
+  showExplanation(e.id, '説明書を作成しました。アプリではこのPDFを新しい飼い主さんに渡し、控えを5年保存します。');
 }
 function showExplanation(expId, msg) {
   const e = S.explanations.find((x) => x.id === expId), a = byId(e.animal_id);
   const html = C.explanationHtml(S.biz, e, a);
   pdfPreview.last = html;
-  openSheet('販売時説明書', `${msg ? note('ok', [msg]) : ''}<iframe sandbox="" title="販売時説明書" id="pv"></iframe>
-    <button class="btn o" data-act="copyHtml">説明書のHTMLをコピー</button><button class="btn o" data-act="animal" data-id="${a.id}">個体に戻る</button>`);
+  openSheet('お迎えの説明書', `${msg ? note('ok', [msg]) : ''}<iframe sandbox="" title="販売時説明書" id="pv"></iframe>
+    <button class="btn o" data-act="copyHtml">説明書のHTMLをコピー</button><button class="btn o" data-act="animal" data-id="${a.id}">この子の記録に戻る</button>`);
   $('pv').srcdoc = html.replace('</head>', '<style>body{min-width:640px}</style></head>');
 }
 
@@ -949,7 +949,7 @@ function saveBirth(id) {
   if (!validDate(date)) return toast('出産日を入力してください');
   const patch = { birth_date: date, born_count: n, c_section: $('bcs').checked ? 1 : 0, dam_condition: val('bdam') || null, newborn_condition: val('bnew') || null };
   const before = Object.assign({}, m); Object.assign(m, patch); audit('matings', id, 'update', before, patch); save(); render();
-  if (n > 0) openSheet('子の登録', `${note('ok', ['出産を記録しました（' + n + '頭）'])}<p>続けて子を個体として登録しますか？</p>
+  if (n > 0) openSheet('子の登録', `${note('ok', ['出産を記録しました（' + n + '頭）'])}<p>生まれた子たちを、続けてうちの子として登録しますか？</p>
     <button class="btn" data-act="litter" data-dam="${m.dam_id}" data-sire="${m.sire_id || ''}" data-birth="${date}">子を登録する</button><button class="btn o" data-act="close">あとで</button>`);
   else closeSheet();
 }
@@ -1018,7 +1018,7 @@ document.addEventListener('click', (e) => {
       if (!validDate(imp)) errs.push('装着日を入力してください');
       if (reg && !validDate(reg)) errs.push('登録日の形式が不正です');
       if (reg && validDate(imp) && reg < imp) errs.push('登録日が装着日より前になっています');
-      if (S.animals.some((x) => x.id !== id && x.microchip_no === no)) errs.push('このマイクロチップ番号は別の個体に登録済みです');
+      if (S.animals.some((x) => x.id !== id && x.microchip_no === no)) errs.push('このマイクロチップ番号は、別の子に登録済みです');
       if (errs.length) { $('cerr').innerHTML = note('e', errs); return; }
       const patch = { microchip_no: no, microchip_implanted_date: imp, microchip_registered_date: reg || null };
       const before = Object.assign({}, a); Object.assign(a, patch); audit('animals', id, 'update', before, patch); save(); render();
