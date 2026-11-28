@@ -11,6 +11,7 @@
 .op{background:#fff3b0;color:#1E2422;padding:0 2px}
 select{appearance:auto}
 @media (max-width:760px){.stat{border-right:0 !important;padding-right:0 !important}}
+@media (max-width:600px){header nav a:not(:last-child){display:none}}
 body{margin:0;background:#F7F5F0}
 a{color:#0F5E5A}a:hover{color:#0A4441}
 input,select,textarea{font:inherit}
@@ -26,6 +27,7 @@ input,select,textarea{font:inherit}
 <div><div style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:20px;line-height:1.2">すきま台帳</div><div style="font-size:12px;color:#5A635F">ブリーダー ／ 動物取扱業の帳簿・台帳アプリ</div></div>
 </div>
 <nav style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;font-size:14px">
+<a href="#features" style="text-decoration:none;color:#1E2422">できること</a>
 <a href="#problem" style="text-decoration:none;color:#1E2422">課題</a>
 <a href="#time" style="text-decoration:none;color:#1E2422">短くなる時間</a>
 <a href="#safe" style="text-decoration:none;color:#1E2422">安心できる理由</a>
@@ -43,6 +45,7 @@ input,select,textarea{font:inherit}
 <p style="font-size:18px;color:#3F4744;margin:0 0 28px;max-width:560px">スマホで1回入れれば、帳簿も繁殖台帳も定期報告もできあがる。立入検査では、環境省の参考様式にそったPDFをそのまま見せられます。</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
 <a href="#signup" style="text-decoration:none;background:#0F5E5A;color:#fff;padding:16px 30px;border-radius:999px;font-weight:700;font-size:16px">発売のお知らせを受け取る</a>
+<a href="demo/" style="text-decoration:none;border:2px solid #0F5E5A;color:#0F5E5A;padding:14px 26px;border-radius:999px;font-weight:700;font-size:16px">体験版をさわる</a>
 <a href="#guide" style="font-weight:700;font-size:15px">無料の様式・書き方ガイド</a>
 </div>
 </div>
@@ -88,6 +91,37 @@ input,select,textarea{font:inherit}
 <div style="background:#F7F5F0;border-radius:18px;padding:28px"><div style="font-weight:700;font-size:18px;margin:0 0 6px">お迎えの日に、きちんと渡せる</div><p style="margin:0;color:#3F4744;font-size:15px">飼い方や病歴をまとめた説明書をその場で作り、新しい飼い主さんに署名をもらってPDFで渡せます。</p></div>
 <div style="background:#F7F5F0;border-radius:18px;padding:28px"><div style="font-weight:700;font-size:18px;margin:0 0 6px">書類の時間を、世話の時間へ</div><p style="margin:0;color:#3F4744;font-size:15px">同じことを何度も書き写す手間をなくして、そのぶんの時間を、目の前の子たちのために。</p></div>
 </div>
+</div>
+</section>
+
+<section id="features" style="max-width:1120px;margin:0 auto;padding:88px 24px">
+<div style="font-size:14px;font-weight:700;letter-spacing:.12em;color:#0F5E5A">アプリでできること</div>
+<h2 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(28px,4vw,42px);line-height:1.35;margin:12px 0 16px">毎日の記録から、<br>台帳までひとつのアプリで。</h2>
+<p style="font-size:17px;color:#3F4744;margin:0 0 36px;max-width:640px">犬舎・猫舎の毎日の記録をつけるだけで、法律で決まった台帳や、お迎えの日に渡す説明書ができあがります。</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+<figure style="margin:0;background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<img src="img/s1-animals.jpg" alt="飼っている子の一覧の画面" loading="lazy" style="width:100%;max-width:260px;margin:0 auto;border-radius:18px;border:6px solid #1E2422;display:block;aspect-ratio:376/796;object-fit:cover;object-position:top">
+<figcaption><div style="font-weight:700;font-size:17px;margin-bottom:4px">飼っている子の一覧</div><div style="color:#3F4744;font-size:14px">一頭ごとに、健康診断やマイクロチップの期限が近づくと一覧でお知らせします。</div></figcaption>
+</figure><figure style="margin:0;background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<img src="img/s6-animal.jpg" alt="一頭ごとの記録の画面" loading="lazy" style="width:100%;max-width:260px;margin:0 auto;border-radius:18px;border:6px solid #1E2422;display:block;aspect-ratio:376/796;object-fit:cover;object-position:top">
+<figcaption><div style="font-weight:700;font-size:17px;margin-bottom:4px">一頭ごとの記録</div><div style="color:#3F4744;font-size:14px">生年月日、親、マイクロチップ、健康診断、販売や引渡しまで、その子の歩みをひとつに。</div></figcaption>
+</figure><figure style="margin:0;background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<img src="img/s2-breeding.jpg" alt="交配と出産の画面" loading="lazy" style="width:100%;max-width:260px;margin:0 auto;border-radius:18px;border:6px solid #1E2422;display:block;aspect-ratio:376/796;object-fit:cover;object-position:top">
+<figcaption><div style="font-weight:700;font-size:17px;margin-bottom:4px">交配と出産</div><div style="color:#3F4744;font-size:14px">交配を記録するときに、雌の年齢と生涯の出産回数を自動でチェック。出産予定日も出ます。</div></figcaption>
+</figure><figure style="margin:0;background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<img src="img/s3-explain.jpg" alt="お迎えの日の説明書の画面" loading="lazy" style="width:100%;max-width:260px;margin:0 auto;border-radius:18px;border:6px solid #1E2422;display:block;aspect-ratio:376/796;object-fit:cover;object-position:top">
+<figcaption><div style="font-weight:700;font-size:17px;margin-bottom:4px">お迎えの日の説明書</div><div style="color:#3F4744;font-size:14px">18項目を個体の記録と品種の見本から自動で作成。新しい飼い主さんにその場で署名してもらえます。</div></figcaption>
+</figure><figure style="margin:0;background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<img src="img/s4-daily.jpg" alt="毎日の点検の画面" loading="lazy" style="width:100%;max-width:260px;margin:0 auto;border-radius:18px;border:6px solid #1E2422;display:block;aspect-ratio:376/796;object-fit:cover;object-position:top">
+<figcaption><div style="font-weight:700;font-size:17px;margin-bottom:4px">毎日の点検</div><div style="color:#3F4744;font-size:14px">清掃・消毒・巡回をタップで記録。つけ忘れた日はひと目で分かります。</div></figcaption>
+</figure><figure style="margin:0;background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<img src="img/s5-export.jpg" alt="台帳のPDFの画面" loading="lazy" style="width:100%;max-width:260px;margin:0 auto;border-radius:18px;border:6px solid #1E2422;display:block;aspect-ratio:376/796;object-fit:cover;object-position:top">
+<figcaption><div style="font-weight:700;font-size:17px;margin-bottom:4px">台帳のPDF</div><div style="color:#3F4744;font-size:14px">帳簿、繁殖台帳、点検台帳、定期報告の集計を、立入検査でそのまま見せられる形に。</div></figcaption>
+</figure>
+</div>
+<div style="margin-top:36px;background:#0F5E5A;color:#fff;border-radius:20px;padding:28px 32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 360px"><div style="font-weight:700;font-size:20px">ブラウザで、そのまま触ってみる</div><div style="color:#CFE5DF;font-size:14px">登録なし・無料。サンプルの犬猫で、交配のチェックや説明書の署名まで試せます。入力した内容はお使いのブラウザの中だけに保存されます。</div></div>
+<a href="demo/" style="text-decoration:none;background:#fff;color:#0F5E5A;padding:14px 26px;border-radius:999px;font-weight:700">体験版をさわる →</a>
 </div>
 </section>
 
