@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tkzsai.github.io/sukima-site/sitemap.xml
