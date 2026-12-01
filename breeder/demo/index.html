@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>すきま台帳 ブリーダー 体験版｜ブラウザでそのまま試せます</title>
-<meta name="description" content="犬猫ブリーダー向け帳簿アプリ「すきま台帳 ブリーダー」の体験版。サンプルの犬猫で、交配のチェック、販売時説明書と署名、日次点検、台帳PDFをブラウザで試せます。">
+<title>すきま台帳 ブリーダー 体験版｜うちの子の登録と期限管理をブラウザで</title>
+<meta name="description" content="犬猫ブリーダー向け帳簿アプリ「すきま台帳 ブリーダー」の体験版。うちの子の登録と、健康診断・マイクロチップの期限のお知らせをブラウザで試せます。台帳PDFや販売時説明書などの機能は、無料で使えるアプリで。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -28,7 +28,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans JP
 .bar{display:flex;align-items:center;justify-content:space-between;padding:22px 16px 10px;background:var(--card);border-bottom:1px solid var(--line)}
 .bar b{font-size:17px}
 .main{flex:1;overflow-y:auto;padding:14px 14px 24px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:10px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:10px}
 .tabs button{background:none;border:0;padding:8px 0 4px;font:inherit;font-size:11px;color:var(--sub);cursor:pointer;min-height:52px}
 .tabs button svg{display:block;margin:0 auto 2px;width:22px;height:22px}
 .tabs button[aria-current=true]{color:var(--pri);font-weight:700}
@@ -65,26 +65,33 @@ iframe{width:100%;height:58vh;border:1px solid var(--line);border-radius:8px;bac
 .toast.on{opacity:1}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:24px}.phone{position:static;margin:0 auto;width:min(400px,100%)}}
 @media(max-width:600px){.wrap{padding:0}.intro{padding:20px 16px 0}.intro h1{font-size:28px}.phone{height:100svh;min-height:560px;border-radius:0;padding:0;width:100%;box-shadow:none}.app{border-radius:0}}
+.dl{display:flex;gap:10px;align-items:center}
+.badge{flex:none;font-size:12px;font-weight:700;border-radius:10px;padding:3px 9px;border:1px solid var(--line);color:var(--sub);background:var(--card)}
+.badge.n{border-color:var(--bad);color:var(--bad)}.badge.w{border-color:var(--warn);color:var(--warn)}
+.lock{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;margin-bottom:8px;background:var(--card)}
+.lock svg{flex:none;width:18px;height:18px;color:var(--sub)}
+.cta{display:block;text-align:center;text-decoration:none;background:var(--pri);color:#fff;font-weight:700;border-radius:999px;padding:13px 20px;min-height:46px;box-sizing:border-box}
 </style>
 </head>
 <body>
 <div class="wrap">
   <section class="intro">
     <p style="margin:0 0 10px"><a href="../" style="color:var(--pri);font-weight:600;text-decoration:none">← すきま台帳 ブリーダー 紹介ページ</a></p>
-    <h1>すきま台帳 ブリーダーを、<wbr>ブラウザで<wbr>体験する</h1>
-    <p>発売前の体験版です。実際のアプリと同じ法律のチェック（交配の年齢・回数、生後56日、マイクロチップ、健康診断の期限）と、同じ台帳の形を使っています。サンプルの犬猫で、次のことを試してみてください。</p>
+    <h1>うちの子の登録と期限管理を、<wbr>ブラウザで<wbr>体験する</h1>
+    <p>発売前の体験版です。ここで試せるのは「うちの子の登録」と「健康診断・マイクロチップの期限のお知らせ」の2つ。サンプルの犬猫で、次のことを試してみてください。</p>
     <ol>
-      <li><b>うちの子</b>：子犬「2026-A1」を開いて「販売」を記録 → 56日以内・マイクロチップ未装着で止まります。「2026-A2」はマイクロチップの登録期限が一覧に出ます</li>
-      <li><b>繁殖</b>：「交配を記録」で雌に「モカ」を選ぶ → 7歳なので警告。交配日を1年後にすると8歳で不可に</li>
-      <li><b>お迎えの説明書</b>：子犬「2026-A2」で「お迎えの説明書を作る」→ 18項目が自動で埋まり、未記入（17番）だけ黄色に。新しい飼い主さんの署名を書くと説明書ができます</li>
-      <li><b>日次点検</b>：抜けている日が琥珀色で出ます。記録すると緑に</li>
-      <li><b>台帳出力</b>：立入検査用の帳簿・繁殖台帳・点検台帳・定期報告集計をプレビュー</li>
+      <li><b>うちの子</b>：一覧に、期限が近い子や過ぎた子の「!」が出ます。犬も猫も同じ画面で管理できます</li>
+      <li><b>新しい子を登録</b>：犬か猫を選んで、品種・生年月日・マイクロチップ番号を入れて保存</li>
+      <li><b>1頭を開く</b>：「健康診断を記録」「マイクロチップの装着・登録を記録」を押すと、「!」が消えます</li>
+      <li><b>期限</b>：全頭の期限が、近い順に並びます</li>
     </ol>
-    <small>表示中はサンプルデータです。入力した内容はこのブラウザの中だけに保存され、どこにも送られません（製品版も同じく、データはスマホの中だけに保存されます）。「サンプルに戻す」で消せます。写真は撮影の代わりにファイル選択です。</small>
-    <p style="margin-top:16px"><a href="../#signup" style="display:inline-block;background:var(--pri);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px">発売のお知らせを受け取る</a></p>
+    <p style="font-weight:700;color:var(--ink)">交配の記録、お迎えの説明書と署名、日次点検、台帳のPDFなど、そのほかの機能は無料で使えるアプリで。飼養中の10頭までは無料です。</p>
+    <small>表示中はサンプルデータです。入力した内容はこのブラウザの中だけに保存され、どこにも送られません（製品版も同じく、データはスマホの中だけに保存されます）。下の「サンプルに戻す」で消せます。</small>
+    <!-- STORE_LINK: 予約注文が始まったら、下のボタンの行き先をApp StoreのURLに、文言を「無料でダウンロード」に変える -->
+    <p style="margin-top:16px"><a class="cta" style="display:inline-block" href="../#signup">アプリの発売・予約開始のお知らせを受け取る</a></p>
   </section>
   <div class="phone"><div class="app" id="app">
-    <div class="bar"><b id="title">うちの子</b><button class="lnk" data-act="settings">事業所情報</button></div>
+    <div class="bar"><b id="title">うちの子</b><span class="s">体験版</span></div>
     <div class="main" id="main"></div>
     <nav class="tabs" id="tabs"></nav>
     <div class="sheet" id="sheet"><div class="panel">
@@ -94,621 +101,144 @@ iframe{width:100%;height:58vh;border:1px solid var(--line);border-radius:8px;bac
     <div class="toast" id="toast"></div>
   </div></div>
 </div>
-<script>var Core = (() => {
-  var __defProp = Object.defineProperty;
-  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-  var __getOwnPropNames = Object.getOwnPropertyNames;
-  var __hasOwnProp = Object.prototype.hasOwnProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-  var __copyProps = (to, from, except, desc) => {
-    if (from && typeof from === "object" || typeof from === "function") {
-      for (let key of __getOwnPropNames(from))
-        if (!__hasOwnProp.call(to, key) && key !== except)
-          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
-    }
-    return to;
-  };
-  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-
-  // core-entry.ts
-  var core_entry_exports = {};
-  __export(core_entry_exports, {
-    ITEM_TITLES: () => ITEM_TITLES,
-    addDays: () => addDays,
-    addYears: () => addYears,
-    ageInYears: () => ageInYears,
-    animalLedgerHtml: () => animalLedgerHtml,
-    annualReportHtml: () => annualReportHtml,
-    breedingLedgerHtml: () => breedingLedgerHtml,
-    buildAnnualReport: () => buildAnnualReport,
-    buildExplanationItems: () => buildExplanationItems,
-    canDeleteRecord: () => canDeleteRecord,
-    checkMating: () => checkMating,
-    checkSale: () => checkSale,
-    dailyCheckLedgerHtml: () => dailyCheckLedgerHtml,
-    daysBetween: () => daysBetween,
-    defaultBreedProfile: () => defaultBreedProfile,
-    explanationHtml: () => explanationHtml,
-    fiscalYearOf: () => fiscalYearOf,
-    formatDate: () => formatDate,
-    healthCheckStatus: () => healthCheckStatus,
-    microchipStatus: () => microchipStatus,
-    parseDate: () => parseDate,
-    signatureSvg: () => signatureSvg,
-    todayStr: () => todayStr,
-    unfilledItems: () => unfilledItems
-  });
-
-  // ../animal-ledger/src/domain/rules.ts
-  var MS_PER_DAY = 24 * 60 * 60 * 1e3;
-  function parseDate(s) {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
-    if (!m) throw new Error(`\u65E5\u4ED8\u306E\u5F62\u5F0F\u304C\u4E0D\u6B63\u3067\u3059: ${s}`);
-    return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
-  }
-  function formatDate(d) {
-    return d.toISOString().slice(0, 10);
-  }
-  function todayStr(now = /* @__PURE__ */ new Date()) {
-    const y = now.getFullYear();
-    const mo = String(now.getMonth() + 1).padStart(2, "0");
-    const da = String(now.getDate()).padStart(2, "0");
-    return `${y}-${mo}-${da}`;
-  }
-  function daysBetween(from, to) {
-    return Math.round((parseDate(to).getTime() - parseDate(from).getTime()) / MS_PER_DAY);
-  }
-  function ageInYears(birth, at) {
-    const b = parseDate(birth);
-    const a = parseDate(at);
-    let age = a.getUTCFullYear() - b.getUTCFullYear();
-    const beforeBirthday = a.getUTCMonth() < b.getUTCMonth() || a.getUTCMonth() === b.getUTCMonth() && a.getUTCDate() < b.getUTCDate();
-    if (beforeBirthday) age -= 1;
-    return age;
-  }
-  function addYears(date, years) {
-    const d = parseDate(date);
-    d.setUTCFullYear(d.getUTCFullYear() + years);
-    return formatDate(d);
-  }
-  function addDays(date, days) {
-    return formatDate(new Date(parseDate(date).getTime() + days * MS_PER_DAY));
-  }
-  function checkMating(params) {
-    const { species, damBirthDate, matingDate } = params;
-    const priorBirths = params.birthDates.filter((d) => d < matingDate);
-    const age = ageInYears(damBirthDate, matingDate);
-    const seventhBirthday = addYears(damBirthDate, 7);
-    const birthsAt7 = priorBirths.filter((d) => d < seventhBirthday).length;
-    const reasons = [];
-    const warnings = [];
-    if (species === "dog" && priorBirths.length >= 6) {
-      reasons.push(`\u751F\u6DAF\u51FA\u7523\u56DE\u6570\u304C\u4E0A\u9650\uFF086\u56DE\uFF09\u306B\u9054\u3057\u3066\u3044\u307E\u3059\uFF08\u73FE\u5728${priorBirths.length}\u56DE\uFF09`);
-    }
-    if (age >= 8) {
-      reasons.push(`\u4EA4\u914D\u6642\u306E\u5E74\u9F62\u304C${age}\u6B73\u3067\u3059\uFF08\u4E0A\u9650\u306F\u539F\u52476\u6B73\u3001\u4F8B\u5916\u3067\u30827\u6B73\u307E\u3067\uFF09`);
-    } else if (age === 7) {
-      const limit = species === "dog" ? 6 : 10;
-      if (birthsAt7 >= limit) {
-        reasons.push(
-          `7\u6B73\u3067\u306E\u4EA4\u914D\u306F\u30017\u6B73\u5230\u9054\u6642\u70B9\u306E\u751F\u6DAF\u51FA\u7523\u56DE\u6570\u304C${limit}\u56DE\u672A\u6E80\u306E\u5834\u5408\u306E\u307F\u53EF\u80FD\u3067\u3059\uFF08\u8A18\u9332\u4E0A${birthsAt7}\u56DE\uFF09`
-        );
-      } else {
-        warnings.push(
-          `7\u6B73\u3067\u306E\u4EA4\u914D\u3067\u3059\u30027\u6B73\u5230\u9054\u6642\u70B9\u306E\u751F\u6DAF\u51FA\u7523\u56DE\u6570\uFF08${birthsAt7}\u56DE\uFF09\u3092\u8A3C\u660E\u3067\u304D\u308B\u8A18\u9332\u3092\u4FDD\u5B58\u3057\u3066\u304F\u3060\u3055\u3044`
-        );
-      }
-    }
-    if (age < 1) {
-      warnings.push("\u5E7C\u9F62\u306E\u500B\u4F53\u306E\u7E41\u6B96\u306F\u7981\u6B62\u3055\u308C\u3066\u3044\u307E\u3059\u3002\u7363\u533B\u5E2B\u306E\u5224\u65AD\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044");
-    }
-    return reasons.length ? { ok: false, reasons } : { ok: true, warnings };
-  }
-  function checkSale(params) {
-    const reasons = [];
-    const warnings = [];
-    const days = daysBetween(params.birthDate, params.saleDate);
-    if (days <= 56) {
-      reasons.push(`\u751F\u5F8C${days}\u65E5\u3067\u3059\u3002\u751F\u5F8C56\u65E5\u3092\u7D4C\u904E\u3059\u308B\u307E\u3067\u8CA9\u58F2\u30FB\u5F15\u6E21\u3057\u306F\u3067\u304D\u307E\u305B\u3093\uFF08${addDays(params.birthDate, 57)}\u4EE5\u964D\uFF09`);
-    }
-    if (!params.microchipNo || !params.microchipNo.trim()) {
-      reasons.push("\u30DE\u30A4\u30AF\u30ED\u30C1\u30C3\u30D7\u756A\u53F7\u304C\u672A\u5165\u529B\u3067\u3059\u3002\u8CA9\u58F2\u306E\u65E5\u307E\u3067\u306B\u88C5\u7740\u30FB\u767B\u9332\u304C\u5FC5\u8981\u3067\u3059");
-    } else {
-      if (!/^\d{15}$/.test(params.microchipNo.trim())) {
-        warnings.push("\u30DE\u30A4\u30AF\u30ED\u30C1\u30C3\u30D7\u756A\u53F7\u306F\u901A\u5E3815\u6841\u306E\u6570\u5B57\u3067\u3059\u3002\u5165\u529B\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044");
-      }
-      if (params.microchipRegisteredDate === null) {
-        reasons.push("\u30DE\u30A4\u30AF\u30ED\u30C1\u30C3\u30D7\u306E\u74B0\u5883\u7701\u30C7\u30FC\u30BF\u30D9\u30FC\u30B9\u3078\u306E\u767B\u9332\u304C\u672A\u5B8C\u4E86\u3067\u3059\u3002\u8CA9\u58F2\u306E\u65E5\u307E\u3067\u306B\u767B\u9332\u3057\u3066\u304F\u3060\u3055\u3044");
-      } else if (params.microchipRegisteredDate && params.microchipRegisteredDate > params.saleDate) {
-        reasons.push("\u30DE\u30A4\u30AF\u30ED\u30C1\u30C3\u30D7\u306E\u767B\u9332\u65E5\u304C\u8CA9\u58F2\u65E5\u3088\u308A\u5F8C\u306B\u306A\u3063\u3066\u3044\u307E\u3059");
-      }
-    }
-    if (params.explanationSigned === false) {
-      warnings.push("\u30A2\u30D7\u30EA\u4E0A\u306B\u7F72\u540D\u6E08\u307F\u306E\u8CA9\u58F2\u6642\u8AAC\u660E\u66F8\u304C\u3042\u308A\u307E\u305B\u3093\u3002\u7D19\u3067\u8AAC\u660E\u30FB\u7F72\u540D\u3057\u305F\u5834\u5408\u306F\u305D\u306E\u66F8\u9762\u3092\u4FDD\u5B58\u3057\u3066\u304F\u3060\u3055\u3044");
-    }
-    return reasons.length ? { ok: false, reasons } : { ok: true, warnings };
-  }
-  function microchipStatus(params) {
-    const alerts = [];
-    let overdue = false;
-    let implantDue = null;
-    let registerDue = null;
-    if (!params.implantedDate && params.hasChipNo) {
-      if (!params.registeredDate) alerts.push("\u30DE\u30A4\u30AF\u30ED\u30C1\u30C3\u30D7\u306E\u88C5\u7740\u65E5\u30FB\u767B\u9332\u65E5\u304C\u672A\u5165\u529B\u3067\u3059");
-    } else if (!params.implantedDate) {
-      const ageAtAcquire = daysBetween(params.birthDate, params.acquiredDate);
-      implantDue = ageAtAcquire >= 91 ? addDays(params.acquiredDate, 30) : addDays(params.birthDate, 120);
-      const left = daysBetween(params.today, implantDue);
-      if (left < 0) {
-        overdue = true;
-        alerts.push(`\u30DE\u30A4\u30AF\u30ED\u30C1\u30C3\u30D7\u88C5\u7740\u306E\u671F\u9650\uFF08${implantDue}\uFF09\u3092\u904E\u304E\u3066\u3044\u307E\u3059`);
-      } else if (left <= 14) {
-        alerts.push(`\u30DE\u30A4\u30AF\u30ED\u30C1\u30C3\u30D7\u88C5\u7740\u306E\u671F\u9650\u304C\u8FD1\u3044\uFF08${implantDue}\u307E\u3067\u3001\u8CA9\u58F2\u3059\u308B\u306A\u3089\u305D\u306E\u65E5\u307E\u3067\uFF09`);
-      }
-    } else if (!params.registeredDate) {
-      registerDue = addDays(params.implantedDate, 30);
-      const left = daysBetween(params.today, registerDue);
-      if (left < 0) {
-        overdue = true;
-        alerts.push(`\u30DE\u30A4\u30AF\u30ED\u30C1\u30C3\u30D7\u767B\u9332\u306E\u671F\u9650\uFF08${registerDue}\uFF09\u3092\u904E\u304E\u3066\u3044\u307E\u3059`);
-      } else {
-        alerts.push(`\u30DE\u30A4\u30AF\u30ED\u30C1\u30C3\u30D7\u672A\u767B\u9332\uFF08${registerDue}\u307E\u3067\u3001\u8CA9\u58F2\u3059\u308B\u306A\u3089\u305D\u306E\u65E5\u307E\u3067\uFF09`);
-      }
-    }
-    return { implantDue, registerDue, alerts, overdue };
-  }
-  function healthCheckStatus(params) {
-    var _a;
-    const ownedDays = daysBetween(params.acquiredDate, params.today);
-    if (ownedDays < 335) return { required: false, dueDate: null, overdue: false };
-    const base = (_a = params.lastCheckDate) != null ? _a : params.acquiredDate;
-    const dueDate = addYears(base, 1);
-    return { required: true, dueDate, overdue: params.today > dueDate };
-  }
-  function canDeleteRecord(params) {
-    if (!params.disposedDate) {
-      if (daysBetween(params.createdAt.slice(0, 10), params.today) <= 1) return { ok: true };
-      return { ok: false, reason: "\u98FC\u990A\u4E2D\u306E\u500B\u4F53\u306F\u524A\u9664\u3067\u304D\u307E\u305B\u3093\u3002\u8CA9\u58F2\u30FB\u6B7B\u4EA1\u7B49\u3092\u8A18\u9332\u3057\u3066\u304F\u3060\u3055\u3044" };
-    }
-    const keepUntil = addYears(params.disposedDate, 5);
-    if (params.today <= keepUntil) {
-      return { ok: false, reason: `\u5E33\u7C3F\u306E\u4FDD\u5B58\u671F\u9593\u4E2D\u3067\u3059\uFF08${keepUntil}\u307E\u3067\u4FDD\u5B58\u304C\u5FC5\u8981\uFF09` };
-    }
-    return { ok: true };
-  }
-  function fiscalYearOf(date) {
-    const d = parseDate(date);
-    return d.getUTCMonth() >= 3 ? d.getUTCFullYear() : d.getUTCFullYear() - 1;
-  }
-
-  // ../animal-ledger/src/domain/annualReport.ts
-  function monthsOfFiscalYear(fy) {
-    const out = [];
-    for (let i = 0; i < 12; i++) {
-      const m = (3 + i) % 12 + 1;
-      const y = i < 9 ? fy : fy + 1;
-      out.push(`${y}-${String(m).padStart(2, "0")}`);
-    }
-    return out;
-  }
-  function leftOwnership(a) {
-    return a.disposed_type === "sold" || a.disposed_type === "transferred" || a.disposed_type === "died";
-  }
-  function buildAnnualReport(animals, fiscalYear) {
-    const start = `${fiscalYear}-04-01`;
-    const end = `${fiscalYear + 1}-03-31`;
-    const ownedOn = (a, day, inclusiveEnd) => a.acquired_date <= day && !(leftOwnership(a) && a.disposed_date !== null && (inclusiveEnd ? a.disposed_date <= day : a.disposed_date < day));
-    return ["dog", "cat"].map((species) => {
-      const list = animals.filter((a) => a.species === species);
-      const opening = list.filter((a) => a.acquired_date < start && ownedOn(a, start, false)).length;
-      const months = monthsOfFiscalYear(fiscalYear).map((month) => ({
-        month,
-        acquired: list.filter((a) => a.acquired_date.startsWith(month)).length,
-        soldOrTransferred: list.filter(
-          (a) => {
-            var _a;
-            return (a.disposed_type === "sold" || a.disposed_type === "transferred") && ((_a = a.disposed_date) == null ? void 0 : _a.startsWith(month));
-          }
-        ).length,
-        died: list.filter((a) => {
-          var _a;
-          return a.disposed_type === "died" && ((_a = a.disposed_date) == null ? void 0 : _a.startsWith(month));
-        }).length
-      }));
-      const closing = list.filter((a) => ownedOn(a, end, true)).length;
-      return { species, openingCount: opening, months, closingCount: closing };
-    });
-  }
-
-  // ../animal-ledger/src/domain/explanation.ts
-  var ITEM_TITLES = [
-    "\u54C1\u7A2E\u7B49\u306E\u540D\u79F0",
-    "\u6027\u6210\u719F\u6642\u306E\u6A19\u6E96\u4F53\u91CD\u3001\u6A19\u6E96\u4F53\u9577\u305D\u306E\u4ED6\u306E\u4F53\u306E\u5927\u304D\u3055\u306B\u4FC2\u308B\u60C5\u5831",
-    "\u5E73\u5747\u5BFF\u547D\u305D\u306E\u4ED6\u306E\u98FC\u990A\u671F\u9593\u306B\u4FC2\u308B\u60C5\u5831",
-    "\u98FC\u990A\u53C8\u306F\u4FDD\u7BA1\u306B\u9069\u3057\u305F\u98FC\u990A\u65BD\u8A2D\u306E\u69CB\u9020\u53CA\u3073\u898F\u6A21",
-    "\u9069\u5207\u306A\u7D66\u990C\u53CA\u3073\u7D66\u6C34\u306E\u65B9\u6CD5",
-    "\u9069\u5207\u306A\u904B\u52D5\u53CA\u3073\u4F11\u990A\u306E\u65B9\u6CD5",
-    "\u4E3B\u306A\u4EBA\u3068\u52D5\u7269\u306E\u5171\u901A\u611F\u67D3\u75C7\u305D\u306E\u4ED6\u306E\u5F53\u8A72\u52D5\u7269\u304C\u304B\u304B\u308B\u304A\u305D\u308C\u306E\u9AD8\u3044\u75BE\u75C5\u306E\u7A2E\u985E\u53CA\u3073\u305D\u306E\u4E88\u9632\u65B9\u6CD5",
-    "\u4E0D\u598A\u53C8\u306F\u53BB\u52E2\u306E\u63AA\u7F6E\u306E\u65B9\u6CD5\u53CA\u3073\u305D\u306E\u8CBB\u7528",
-    "\u307F\u3060\u308A\u306A\u7E41\u6B96\u3092\u5236\u9650\u3059\u308B\u305F\u3081\u306E\u63AA\u7F6E",
-    "\u907A\u68C4\u306E\u7981\u6B62\u305D\u306E\u4ED6\u5F53\u8A72\u52D5\u7269\u306B\u4FC2\u308B\u95A2\u4FC2\u6CD5\u4EE4\u306E\u898F\u5B9A\u306B\u3088\u308B\u898F\u5236\u306E\u5185\u5BB9",
-    "\u6027\u5225\u306E\u5224\u5B9A\u7D50\u679C",
-    "\u751F\u5E74\u6708\u65E5",
-    "\u4E0D\u598A\u53C8\u306F\u53BB\u52E2\u306E\u63AA\u7F6E\u306E\u5B9F\u65BD\u72B6\u6CC1",
-    "\u7E41\u6B96\u3092\u884C\u3063\u305F\u8005\u306E\u6C0F\u540D\u53C8\u306F\u540D\u79F0\u53CA\u3073\u767B\u9332\u756A\u53F7\u53C8\u306F\u6240\u5728\u5730",
-    "\u6240\u6709\u8005\u306E\u6C0F\u540D\uFF08\u81EA\u5DF1\u306E\u6240\u6709\u3057\u306A\u3044\u52D5\u7269\u3092\u8CA9\u58F2\u3059\u308B\u5834\u5408\uFF09",
-    "\u5F53\u8A72\u52D5\u7269\u306E\u75C5\u6B74\u3001\u30EF\u30AF\u30C1\u30F3\u306E\u63A5\u7A2E\u72B6\u6CC1\u7B49",
-    "\u5F53\u8A72\u52D5\u7269\u306E\u89AA\u53CA\u3073\u540C\u8179\u5B50\u306B\u4FC2\u308B\u907A\u4F1D\u6027\u75BE\u60A3\u306E\u767A\u751F\u72B6\u6CC1",
-    "\u305D\u306E\u4ED6\u3001\u5F53\u8A72\u52D5\u7269\u306E\u9069\u6B63\u306A\u98FC\u990A\u53C8\u306F\u4FDD\u7BA1\u306B\u5FC5\u8981\u306A\u4E8B\u9805"
-  ];
-  function regulationsText(species) {
-    const common = "\u52D5\u7269\u306E\u907A\u68C4\u30FB\u8650\u5F85\u306F\u52D5\u7269\u611B\u8B77\u7BA1\u7406\u6CD5\u3067\u7981\u6B62\u3055\u308C\u3066\u304A\u308A\u3001\u7F70\u5247\u304C\u3042\u308A\u307E\u3059\u3002\u7D42\u751F\u98FC\u990A\u306B\u52AA\u3081\u3066\u304F\u3060\u3055\u3044\u3002\u30DE\u30A4\u30AF\u30ED\u30C1\u30C3\u30D7\u306E\u767B\u9332\u8A3C\u660E\u66F8\u3092\u304A\u6E21\u3057\u3057\u307E\u3059\u3002\u304A\u8FCE\u3048\u304B\u308930\u65E5\u4EE5\u5185\u306B\u3001\u6240\u6709\u8005\u60C5\u5831\u306E\u5909\u66F4\u767B\u9332\u304C\u5FC5\u8981\u3067\u3059\uFF08\u72AC\u3068\u732B\u306E\u30DE\u30A4\u30AF\u30ED\u30C1\u30C3\u30D7\u60C5\u5831\u767B\u9332\u30B5\u30A4\u30C8\uFF09\u3002";
-    return species === "dog" ? common + "\u72AC\u306F\u72C2\u72AC\u75C5\u4E88\u9632\u6CD5\u306B\u3088\u308A\u3001\u5E02\u533A\u753A\u6751\u3078\u306E\u767B\u9332\u3068\u6BCE\u5E74\u306E\u72C2\u72AC\u75C5\u4E88\u9632\u6CE8\u5C04\u304C\u7FA9\u52D9\u3067\u3059\u3002" : common;
-  }
-  function defaultBreedProfile(species, breed) {
-    const isDog = species === "dog";
-    return {
-      species,
-      breed,
-      body_size: "\u3010\u8981\u8A18\u5165\u3011\u6210\u72AC\uFF08\u6210\u732B\uFF09\u6642\u306E\u6A19\u6E96\u4F53\u91CD\u30FB\u4F53\u9AD8\u306E\u76EE\u5B89",
-      lifespan: "\u3010\u8981\u8A18\u5165\u3011\u5E73\u5747\u5BFF\u547D\u306E\u76EE\u5B89\u3002\u9AD8\u9F62\u671F\u306E\u6CE8\u610F\u70B9",
-      housing: isDog ? "\u3010\u8981\u8A18\u5165\u3011\u30B1\u30FC\u30B8\u30FB\u30B5\u30FC\u30AF\u30EB\u306E\u5E83\u3055\u3001\u5E8A\u6750\u3001\u6E29\u5EA6\u7BA1\u7406\u3001\u8131\u8D70\u9632\u6B62\u306E\u65B9\u6CD5" : "\u3010\u8981\u8A18\u5165\u3011\u30B1\u30FC\u30B8\u3084\u30AD\u30E3\u30C3\u30C8\u30BF\u30EF\u30FC\u7B49\u306E\u8A2D\u5099\u3001\u4E0A\u4E0B\u904B\u52D5\u306E\u5834\u3001\u5B8C\u5168\u5BA4\u5185\u98FC\u80B2\u3001\u8131\u8D70\u9632\u6B62\u306E\u65B9\u6CD5",
-      feeding: "\u3010\u8981\u8A18\u5165\u3011\u5E74\u9F62\u306B\u5408\u3063\u305F\u98DF\u4E8B\u306E\u7A2E\u985E\u30FB\u56DE\u6570\u30FB\u91CF\u3001\u4E0E\u3048\u3066\u306F\u3044\u3051\u306A\u3044\u98DF\u3079\u7269\u3001\u5E38\u306B\u65B0\u9BAE\u306A\u6C34\u3092\u7528\u610F\u3059\u308B\u3053\u3068",
-      exercise: isDog ? "\u3010\u8981\u8A18\u5165\u3011\u6563\u6B69\u3084\u904A\u3073\u306E\u91CF\u3001\u4F11\u606F\u30FB\u7761\u7720\u306E\u78BA\u4FDD" : "\u3010\u8981\u8A18\u5165\u3011\u904A\u3073\u306E\u6642\u9593\u3001\u722A\u3068\u304E\u3001\u4F11\u606F\u30FB\u7761\u7720\u306E\u78BA\u4FDD",
-      diseases: isDog ? "\u3010\u8981\u8A18\u5165\u3011\u304B\u304B\u308A\u3084\u3059\u3044\u75C5\u6C17\u3068\u4E88\u9632\u65B9\u6CD5\uFF08\u30EF\u30AF\u30C1\u30F3\u3001\u30D5\u30A3\u30E9\u30EA\u30A2\u30FB\u30CE\u30DF\u30FB\u30C0\u30CB\u4E88\u9632\u306A\u3069\uFF09\u3001\u4EBA\u3068\u52D5\u7269\u306E\u5171\u901A\u611F\u67D3\u75C7" : "\u3010\u8981\u8A18\u5165\u3011\u304B\u304B\u308A\u3084\u3059\u3044\u75C5\u6C17\u3068\u4E88\u9632\u65B9\u6CD5\uFF08\u30EF\u30AF\u30C1\u30F3\u3001\u30CE\u30DF\u30FB\u30C0\u30CB\u4E88\u9632\u306A\u3069\uFF09\u3001\u4EBA\u3068\u52D5\u7269\u306E\u5171\u901A\u611F\u67D3\u75C7",
-      neuter_method_cost: "\u3010\u8981\u8A18\u5165\u3011\u4E0D\u598A\u30FB\u53BB\u52E2\u624B\u8853\u306E\u65B9\u6CD5\u3001\u6642\u671F\u306E\u76EE\u5B89\u3001\u8CBB\u7528\u306E\u76EE\u5B89\uFF08\u52D5\u7269\u75C5\u9662\u306B\u3088\u308A\u7570\u306A\u308B\uFF09",
-      breeding_control: "\u3010\u8981\u8A18\u5165\u3011\u624B\u8853\u3092\u3057\u306A\u3044\u5834\u5408\u306E\u7E41\u6B96\u5236\u9650\u306E\u65B9\u6CD5\uFF08\u96CC\u96C4\u306E\u5206\u96E2\u98FC\u80B2\u306A\u3069\uFF09",
-      regulations: regulationsText(species),
-      other: "\u3010\u8981\u8A18\u5165\u3011\u304A\u8FCE\u3048\u76F4\u5F8C\u306E\u904E\u3054\u3057\u65B9\u3001\u76F8\u8AC7\u5148\u306A\u3069"
-    };
-  }
-  function buildExplanationItems(params) {
-    var _a, _b, _c;
-    const { animal: a, profile: p } = params;
-    const sp = a.species === "dog" ? "\u72AC" : "\u732B";
-    const parents = [(_a = params.dam) == null ? void 0 : _a.genetic_note, (_b = params.sire) == null ? void 0 : _b.genetic_note].filter(Boolean).join("\uFF0F");
-    const contents = [
-      `${sp}\uFF08${a.breed}\uFF09`,
-      p.body_size,
-      p.lifespan,
-      p.housing,
-      p.feeding,
-      p.exercise,
-      p.diseases,
-      p.neuter_method_cost,
-      p.breeding_control,
-      p.regulations,
-      a.sex === "F" ? "\u96CC" : "\u96C4",
-      a.birth_date + (a.birth_date_estimated ? "\uFF08\u63A8\u5B9A\uFF09" : ""),
-      a.neuter_status || "\u672A\u5B9F\u65BD",
-      `${a.breeder_name}\u3000${(_c = a.breeder_reg_no) != null ? _c : ""}`.trim(),
-      a.owner_name || "\u8CA9\u58F2\u8005\u304C\u6240\u6709\uFF08\u8A72\u5F53\u306A\u3057\uFF09",
-      a.medical_note || "\u3010\u8981\u8A18\u5165\u3011\u75C5\u6B74\u30FB\u30EF\u30AF\u30C1\u30F3\u63A5\u7A2E\u306E\u65E5\u4ED8\u3068\u7A2E\u985E",
-      a.genetic_note || parents || "\u3010\u8981\u8A18\u5165\u3011\u89AA\u30FB\u540C\u8179\u5B50\u306E\u907A\u4F1D\u6027\u75BE\u60A3\u306E\u767A\u751F\u72B6\u6CC1\uFF08\u4E0D\u660E\u306A\u5834\u5408\u306F\u305D\u306E\u65E8\uFF09",
-      p.other
-    ];
-    return ITEM_TITLES.map((title, i) => ({ no: i + 1, title, content: contents[i] }));
-  }
-  function unfilledItems(items) {
-    return items.filter((it) => !it.content.trim() || it.content.includes("\u3010\u8981\u8A18\u5165\u3011")).map((it) => it.no);
-  }
-
-  // ../animal-ledger/src/pdf/templates.ts
-  var esc = (v) => v == null || v === "" ? "" : String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  var SPECIES = { dog: "\u72AC", cat: "\u732B" };
-  var DISPOSED = { sold: "\u8CA9\u58F2", transferred: "\u5F15\u6E21\u3057", lent: "\u8CB8\u51FA\u3057", died: "\u6B7B\u4EA1" };
-  function page(title, biz, body, landscape = true) {
-    return `<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>${esc(title)}</title>
-<style>
-  @page { size: A4 ${landscape ? "landscape" : "portrait"}; margin: 10mm; }
-  body { font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; font-size: 8.5pt; color: #000; }
-  h1 { font-size: 13pt; text-align: center; margin: 0 0 4mm; letter-spacing: 0.3em; }
-  .biz { display: flex; flex-wrap: wrap; gap: 2mm 8mm; margin-bottom: 3mm; font-size: 9pt; }
-  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  th, td { border: 0.5pt solid #000; padding: 1mm; vertical-align: top; word-break: break-all; }
-  th { background: #eee; font-weight: normal; }
-  .c { text-align: center; } .r { text-align: right; }
-  .foot { margin-top: 3mm; font-size: 7.5pt; color: #333; }
-  tr { page-break-inside: avoid; }
-</style></head><body>
-<h1>${esc(title)}</h1>
-<div class="biz">
-  <span>\u4E8B\u696D\u6240\u540D\uFF1A${esc(biz.businessName)}</span>
-  <span>\u6C0F\u540D\uFF08\u540D\u79F0\uFF09\uFF1A${esc(biz.ownerName)}</span>
-  <span>\u767B\u9332\u756A\u53F7\uFF1A${esc(biz.registrationNo)}</span>
-  <span>\u52D5\u7269\u53D6\u6271\u8CAC\u4EFB\u8005\uFF1A${esc(biz.managerName)}</span>
-</div>
-${body}
-<div class="foot">\u672C\u5E33\u7C3F\u306F\u96FB\u78C1\u7684\u65B9\u6CD5\u306B\u3088\u308A\u4F5C\u6210\u30FB\u4FDD\u5B58\u3057\u3066\u3044\u307E\u3059\uFF08\u4FDD\u5B58\u671F\u95935\u5E74\uFF09\u3002\u51FA\u529B\u65E5\uFF1A${(/* @__PURE__ */ new Date()).toLocaleDateString("ja-JP")}</div>
-</body></html>`;
-  }
-  function animalLedgerHtml(biz, animals) {
-    const rows = animals.map(
-      (a) => `<tr>
-  <td>${SPECIES[a.species]}<br>${esc(a.breed)}<br>${esc(a.name)}\uFF08${a.sex === "F" ? "\u96CC" : "\u96C4"}\uFF09<br>MC:${esc(a.microchip_no)}</td>
-  <td class="c">${esc(a.birth_date)}${a.birth_date_estimated ? "<br>\uFF08\u63A8\u5B9A\uFF09" : ""}</td>
-  <td>${esc(a.breeder_name)}<br>${esc(a.breeder_reg_no)}</td>
-  <td class="c">${esc(a.acquired_date)}</td>
-  <td>${a.source_name ? `${esc(a.source_name)}<br>${esc(a.source_reg_no)}` : "\u81EA\u5BB6\u7E41\u6B96"}</td>
-  <td class="c">${a.disposed_type && a.disposed_type !== "died" ? `${esc(a.disposed_date)}<br>${DISPOSED[a.disposed_type]}` : ""}</td>
-  <td>${a.disposed_type && a.disposed_type !== "died" ? `${esc(a.counterparty_name)}<br>${esc(a.counterparty_reg_no)}` : ""}</td>
-  <td>${esc(a.counterparty_legal_check)}</td>
-  <td class="c">${a.disposed_type === "sold" ? a.explanation_done ? "\u5B9F\u65BD\u30FB\u9867\u5BA2\u78BA\u8A8D\u6E08" : "\u672A\u5B9F\u65BD" : ""}</td>
-  <td>${esc(a.staff_name)}</td>
-  <td>${esc(a.lend_purpose_period)}</td>
-  <td class="c">${a.disposed_type === "died" ? esc(a.disposed_date) : ""}</td>
-  <td>${esc(a.death_cause)}</td>
-</tr>`
-    ).join("");
-    return page(
-      "\u52D5\u7269\u306B\u95A2\u3059\u308B\u5E33\u7C3F\uFF08\u72AC\u732B\uFF09",
-      biz,
-      `<table><thead><tr>
-  <th style="width:12%">\u54C1\u7A2E\u7B49\u30FB\u500B\u4F53</th><th>\u751F\u5E74\u6708\u65E5</th><th style="width:10%">\u7E41\u6B96\u8005\u306E\u6C0F\u540D\u30FB\u767B\u9332\u756A\u53F7\u7B49</th>
-  <th>\u6240\u6709\u30FB\u5360\u6709\u3092\u59CB\u3081\u305F\u65E5</th><th style="width:9%">\u8CA9\u58F2\u30FB\u8B72\u6E21\u3057\u305F\u8005</th><th>\u8CA9\u58F2\u30FB\u5F15\u6E21\u3057\u65E5</th>
-  <th style="width:9%">\u8CA9\u58F2\u30FB\u5F15\u6E21\u3057\u306E\u76F8\u624B\u65B9</th><th style="width:9%">\u76F8\u624B\u65B9\u306E\u6CD5\u4EE4\u9055\u53CD\u304C\u306A\u3044\u3053\u3068\u306E\u78BA\u8A8D\u72B6\u6CC1</th>
-  <th>\u5BFE\u9762\u8AAC\u660E\u30FB\u73FE\u7269\u78BA\u8A8D</th><th>\u8CA9\u58F2\u62C5\u5F53\u8005</th><th>\u8CB8\u51FA\u3057\u306E\u76EE\u7684\u30FB\u671F\u9593</th><th>\u6B7B\u4EA1\u65E5</th><th>\u6B7B\u4EA1\u306E\u539F\u56E0</th>
-</tr></thead><tbody>${rows}</tbody></table>`
-    );
-  }
-  function breedingLedgerHtml(biz, matings, animalsById, birthsOfDam) {
-    const rows = matings.map((m) => {
-      var _a;
-      const dam = animalsById.get(m.dam_id);
-      const sire = m.sire_id ? animalsById.get(m.sire_id) : void 0;
-      const count = m.birth_date ? birthsOfDam(m.dam_id, m.birth_date) : null;
-      return `<tr>
-  <td class="c">${esc(m.mating_date)}</td>
-  <td>${esc(dam == null ? void 0 : dam.name)}<br>${esc(dam == null ? void 0 : dam.microchip_no)}</td>
-  <td>${esc(sire ? `${sire.name} ${(_a = sire.microchip_no) != null ? _a : ""}` : m.sire_label)}</td>
-  <td class="c">${esc(m.due_date)}</td>
-  <td class="c">${esc(m.birth_date)}${m.c_section ? "<br>\u5E1D\u738B\u5207\u958B" : ""}</td>
-  <td class="r">${esc(m.born_count)}</td>
-  <td>${esc(m.dam_condition)}</td>
-  <td>${esc(m.newborn_condition)}</td>
-  <td class="c">${dam ? `${ageInYears(dam.birth_date, m.mating_date)}\u6B73` : ""}</td>
-  <td class="c">${count != null ? `${count}\u56DE\u76EE` : ""}</td>
-  <td class="c">${(dam == null ? void 0 : dam.breeding_retired_date) ? `\u7121\uFF08${esc(dam.breeding_retired_date)}\uFF09` : "\u6709"}</td>
-  <td>${esc(m.note)}</td>
-</tr>`;
-    }).join("");
-    return page(
-      "\u7E41\u6B96\u5B9F\u65BD\u72B6\u6CC1\u8A18\u9332\u53F0\u5E33",
-      biz,
-      `<div>\u7B2C\u4E00\u7A2E\u52D5\u7269\u53D6\u6271\u696D\u306E\u7A2E\u5225\uFF1A\u25A0\u8CA9\u58F2\u3000\u25A1\u8CB8\u51FA\u3057\u3000\u25A1\u5C55\u793A\u3000\uFF0F\u3000\u52D5\u7269\u306E\u7A2E\u985E\uFF1A\u72AC\u30FB\u732B</div>
-<table><thead><tr>
-  <th>\u4EA4\u914D\u7B49\u5E74\u6708\u65E5</th><th style="width:11%">\u96CC\uFF08\u500B\u4F53\u8B58\u5225\u756A\u53F7\u30FB\u540D\u79F0\u7B49\uFF09</th><th style="width:11%">\u96C4\uFF08\u500B\u4F53\u8B58\u5225\u756A\u53F7\u30FB\u540D\u79F0\u7B49\uFF09</th>
-  <th>\u51FA\u7523\u4E88\u5B9A\u65E5</th><th>\u51FA\u7523\u5E74\u6708\u65E5</th><th>\u51FA\u7523\u6570</th><th style="width:10%">\u51FA\u7523\u5F8C\u306E\u96CC\u306E\u72B6\u614B</th>
-  <th style="width:12%">\u65B0\u751F\u5B50\u306E\u72B6\u614B\uFF08\u5065\u5EB7\u30FB\u75BE\u75C5\u7B49\u30FB\u6B7B\u4EA1\u7B49\uFF09</th><th>\u96CC\u306E\u4EA4\u914D\u6642\u306E\u5E74\u9F62</th><th>\u96CC\u306E\u751F\u6DAF\u51FA\u7523\u56DE\u6570</th>
-  <th>\u4ECA\u5F8C\u7E41\u6B96\u306B\u4F9B\u3059\u308B\u53EF\u80FD\u6027\uFF08\u3084\u3081\u305F\u5E74\u6708\u65E5\uFF09</th><th style="width:9%">\u5099\u8003</th>
-</tr></thead><tbody>${rows}</tbody></table>`
-    );
-  }
-  function dailyCheckLedgerHtml(biz, month, checks) {
-    const mark = (v) => v ? "\u2713" : "";
-    const rows = checks.map(
-      (c) => `<tr><td class="c">${esc(c.check_date)}</td><td class="c">${mark(c.cleaned)}</td><td class="c">${mark(
-        c.disinfected
-      )}</td><td class="c">${mark(c.maintenance)}</td><td class="c">${mark(c.patrolled)}</td><td class="r">${esc(
-        c.headcount
-      )}</td><td>${esc(c.abnormal_note)}</td><td>${esc(c.checker_name)}</td></tr>`
-    ).join("");
-    return page(
-      `\u98FC\u990A\u65BD\u8A2D\u53CA\u3073\u52D5\u7269\u306E\u70B9\u691C\u72B6\u6CC1\u8A18\u9332\u53F0\u5E33\uFF08${month}\uFF09`,
-      biz,
-      `<table><thead><tr><th>\u5E74\u6708\u65E5</th><th>\u6E05\u6383</th><th>\u6D88\u6BD2</th><th>\u4FDD\u5B88\u70B9\u691C</th><th>\u5DE1\u56DE\uFF081\u65E51\u56DE\u4EE5\u4E0A\uFF09</th>
-<th>\u52D5\u7269\u306E\u6570</th><th style="width:35%">\u52D5\u7269\u306E\u72B6\u614B\u30FB\u7570\u5E38\u306E\u6709\u7121\u3068\u5BFE\u5FDC</th><th>\u70B9\u691C\u8005</th></tr></thead><tbody>${rows}</tbody></table>`,
-      false
-    );
-  }
-  function annualReportHtml(biz, fiscalYear, reports) {
-    const tables = reports.map(
-      (r) => `<h2 style="font-size:10pt">${SPECIES[r.species]}</h2>
-<table><thead><tr><th>\u6708</th>${r.months.map((m) => `<th>${Number(m.month.slice(5))}\u6708</th>`).join("")}<th>\u8A08</th></tr></thead>
-<tbody>
-<tr><td>\u65B0\u305F\u306B\u6240\u6709\u3057\u305F\u6570</td>${r.months.map((m) => `<td class="r">${m.acquired}</td>`).join("")}<td class="r">${r.months.reduce((s, m) => s + m.acquired, 0)}</td></tr>
-<tr><td>\u8CA9\u58F2\u30FB\u5F15\u6E21\u3057\u3057\u305F\u6570</td>${r.months.map((m) => `<td class="r">${m.soldOrTransferred}</td>`).join("")}<td class="r">${r.months.reduce((s, m) => s + m.soldOrTransferred, 0)}</td></tr>
-<tr><td>\u6B7B\u4EA1\u3057\u305F\u6570</td>${r.months.map((m) => `<td class="r">${m.died}</td>`).join("")}<td class="r">${r.months.reduce((s, m) => s + m.died, 0)}</td></tr>
-</tbody></table>
-<div>\u5E74\u5EA6\u5F53\u521D\u306E\u6240\u6709\u6570\uFF1A${r.openingCount}\u3000\uFF0F\u3000\u5E74\u5EA6\u672B\u306E\u6240\u6709\u6570\uFF1A${r.closingCount}</div>`
-    ).join("");
-    return page(
-      `\u52D5\u7269\u8CA9\u58F2\u696D\u8005\u7B49\u5B9A\u671F\u5831\u544A\uFF08${fiscalYear}\u5E74\u5EA6\u5206\uFF09\u96C6\u8A08`,
-      biz,
-      `<div>\u5831\u544A\u5BFE\u8C61\u671F\u9593\uFF1A${fiscalYear}\u5E744\u67081\u65E5\u301C${fiscalYear + 1}\u5E743\u670831\u65E5\uFF08\u63D0\u51FA\u671F\u9650\uFF1A${fiscalYear + 1}\u5E745\u670830\u65E5\uFF09</div>
-${tables}
-<div class="foot">\u203B\u3053\u306E\u8868\u306F\u69D8\u5F0F\u7B2C11\u306E2\u3078\u8EE2\u8A18\u3059\u308B\u305F\u3081\u306E\u96C6\u8A08\u3067\u3059\u3002\u63D0\u51FA\u306F\u7BA1\u8F44\u306E\u4FDD\u5065\u6240\u30FB\u52D5\u7269\u611B\u8B77\u30BB\u30F3\u30BF\u30FC\u306E\u6307\u5B9A\u69D8\u5F0F\u3067\u884C\u3063\u3066\u304F\u3060\u3055\u3044\u3002</div>`
-    );
-  }
-  function signatureSvg(json, height = 60) {
-    if (!json) return "";
-    try {
-      const sig = JSON.parse(json);
-      const paths = (sig.d || []).filter((d) => /^[ML0-9.,\s-]+$/.test(d));
-      if (!paths.length || !(sig.w > 0) || !(sig.h > 0)) return "";
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Number(sig.w)} ${Number(sig.h)}" height="${height}" style="max-width:100%">${paths.map((d) => `<path d="${d}" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}</svg>`;
-    } catch {
-      return "";
-    }
-  }
-  function explanationHtml(biz, e, animal) {
-    const items = JSON.parse(e.items_json);
-    const rows = items.map(
-      (it) => `<tr><td class="c" style="width:6mm">${it.no}</td><th style="width:52mm;text-align:left">${esc(it.title)}</th><td>${esc(
-        it.content
-      ).replace(/\n/g, "<br>")}</td></tr>`
-    ).join("");
-    const sig = signatureSvg(e.signature_svg);
-    return page(
-      "\u52D5\u7269\u306E\u8CA9\u58F2\u306B\u4FC2\u308B\u8AAC\u660E\u66F8",
-      biz,
-      `<div style="margin-bottom:2mm">\u500B\u4F53\uFF1A${esc(animal.name)}\u3000\u30DE\u30A4\u30AF\u30ED\u30C1\u30C3\u30D7\u756A\u53F7\uFF1A${esc(animal.microchip_no)}\u3000\u8AAC\u660E\u65E5\uFF1A${esc(
-        e.explained_on
-      )}\u3000\u8AAC\u660E\u8005\uFF1A${esc(e.staff_name)}</div>
-<table><tbody>${rows}</tbody></table>
-<table style="margin-top:4mm"><tbody>
-<tr><th style="width:52mm;text-align:left">\u78BA\u8A8D</th><td>\u4E0A\u8A18\u306E\u4E8B\u9805\u306B\u3064\u3044\u3066\u3001\u4E8B\u696D\u6240\u306B\u304A\u3044\u3066\u73FE\u7269\u3092\u78BA\u8A8D\u3057\u3001\u5BFE\u9762\u3067\u66F8\u9762\u306B\u3088\u308B\u8AAC\u660E\u3092\u53D7\u3051\u307E\u3057\u305F\u3002</td></tr>
-<tr><th style="text-align:left">\u8CFC\u5165\u8005\u306E\u6C0F\u540D\u30FB\u4F4F\u6240</th><td>${esc(e.buyer_name)}\u3000${esc(e.buyer_address)}</td></tr>
-<tr><th style="text-align:left">\u8CFC\u5165\u8005\u306E\u7F72\u540D</th><td style="height:22mm">${sig || "\uFF08\u7F72\u540D\u6B04\uFF09"}</td></tr>
-</tbody></table>`,
-      false
-    );
-  }
-  return __toCommonJS(core_entry_exports);
-})();
-</script>
 <script>
 {
-const C = Core;
 const $ = (id) => document.getElementById(id);
 const esc = (v) => v == null ? '' : String(v).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const today = C.todayStr();
-const KEY = 'animal-ledger-demo-v2';
+const MS = 864e5;
+const pd = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); if (!m) throw new Error('date'); return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); };
+const fd = (d) => d.toISOString().slice(0, 10);
+const validDate = (v) => { try { pd(v); return true; } catch (e) { return false; } };
+const todayStr = () => { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); };
+const daysBetween = (a, b) => Math.round((pd(b) - pd(a)) / MS);
+const addDays = (s, n) => fd(new Date(pd(s).getTime() + n * MS));
+const addYears = (s, n) => { const d = pd(s); d.setUTCFullYear(d.getUTCFullYear() + n); return fd(d); };
+const ageInYears = (b, at) => { const x = pd(b), y = pd(at); let n = y.getUTCFullYear() - x.getUTCFullYear(); if (y.getUTCMonth() < x.getUTCMonth() || (y.getUTCMonth() === x.getUTCMonth() && y.getUTCDate() < x.getUTCDate())) n -= 1; return n; };
+
+function microchipStatus(p) {
+  const alerts = []; let overdue = false, implantDue = null, registerDue = null;
+  if (!p.implantedDate && p.hasChipNo) {
+    if (!p.registeredDate) alerts.push('マイクロチップの装着日・登録日が未入力です');
+  } else if (!p.implantedDate) {
+    const ageAtAcquire = daysBetween(p.birthDate, p.acquiredDate);
+    implantDue = ageAtAcquire >= 91 ? addDays(p.acquiredDate, 30) : addDays(p.birthDate, 120);
+    const left = daysBetween(p.today, implantDue);
+    if (left < 0) { overdue = true; alerts.push('マイクロチップ装着の期限（' + implantDue + '）を過ぎています'); }
+    else if (left <= 14) alerts.push('マイクロチップ装着の期限が近い（' + implantDue + 'まで）');
+  } else if (!p.registeredDate) {
+    registerDue = addDays(p.implantedDate, 30);
+    const left = daysBetween(p.today, registerDue);
+    if (left < 0) { overdue = true; alerts.push('マイクロチップ登録の期限（' + registerDue + '）を過ぎています'); }
+    else alerts.push('マイクロチップ未登録（' + registerDue + 'まで）');
+  }
+  return { implantDue, registerDue, alerts, overdue };
+}
+function healthCheckStatus(p) {
+  if (daysBetween(p.acquiredDate, p.today) < 335) return { required: false, dueDate: null, overdue: false };
+  const dueDate = addYears(p.lastCheckDate || p.acquiredDate, 1);
+  return { required: true, dueDate, overdue: p.today > dueDate };
+}
+
+const today = todayStr();
+const KEY = 'animal-ledger-demo-v3';
 const SP = { dog: '犬', cat: '猫' };
-const DISP = { sold: '販売', transferred: '引渡し', lent: '貸出し', died: '永眠（死亡）' };
 
 function seed() {
-  const pupBirth = C.addDays(today, -52);
-  const now = new Date().toISOString();
-  const base = { birth_date_estimated: 0, breeder_reg_no: '動愛第0123号', source_name: null, source_reg_no: null, photo_uri: null, dam_id: null, sire_id: null,
-    breeding_retired_date: null, disposed_type: null, disposed_date: null, counterparty_name: null, counterparty_reg_no: null, counterparty_legal_check: null,
-    explanation_done: null, staff_name: null, lend_purpose_period: null, death_cause: null, created_at: '2025-01-01T00:00:00Z', updated_at: now, breeder_name: 'さくら犬舎',
-    microchip_implanted_date: null, microchip_registered_date: null, neuter_status: null, medical_note: null, genetic_note: null, owner_name: null };
-  const a = (o) => { const x = Object.assign({}, base, o); if (x.microchip_no && !o.microchip_implanted_date && !('microchip_registered_date' in o)) { x.microchip_implanted_date = x.acquired_date; x.microchip_registered_date = x.acquired_date; } return x; };
+  const base = { microchip_no: null, microchip_implanted_date: null, microchip_registered_date: null, dam: null, sire: null };
+  const a = (o) => { const x = Object.assign({}, base, o); if (x.microchip_no && !('microchip_implanted_date' in o)) { x.microchip_implanted_date = x.acquired_date; x.microchip_registered_date = x.acquired_date; } return x; };
   const animals = [
-    a({ id: 1, species: 'dog', breed: 'トイ・プードル', name: 'モカ', sex: 'F', birth_date: '2019-03-10', microchip_no: '392141000123451', acquired_date: '2019-05-20', breeder_name: '青葉ケンネル', breeder_reg_no: '動愛第0456号', source_name: '青葉ケンネル', source_reg_no: '動愛第0456号' }),
-    a({ id: 2, species: 'dog', breed: 'トイ・プードル', name: 'ラテ', sex: 'F', birth_date: '2021-04-02', microchip_no: '392141000123452', acquired_date: '2021-04-02', dam_id: 1 }),
-    a({ id: 3, species: 'dog', breed: 'トイ・プードル', name: 'ショコラ', sex: 'M', birth_date: '2020-08-15', microchip_no: '392141000123453', acquired_date: '2020-10-20', breeder_name: '青葉ケンネル', breeder_reg_no: '動愛第0456号', source_name: '青葉ケンネル', source_reg_no: '動愛第0456号' }),
-    a({ id: 4, species: 'cat', breed: 'スコティッシュフォールド', name: 'ココ', sex: 'F', birth_date: '2022-01-20', microchip_no: '392141000123454', acquired_date: '2022-04-01', breeder_name: '星野キャッテリー', breeder_reg_no: '東京都 動愛第9876号', source_name: '星野キャッテリー', source_reg_no: '東京都 動愛第9876号' }),
-    a({ id: 5, species: 'dog', breed: 'トイ・プードル', name: '2026-A1', sex: 'M', birth_date: pupBirth, microchip_no: null, acquired_date: pupBirth, dam_id: 2, sire_id: 3, created_at: pupBirth + 'T00:00:00Z', medical_note: C.addDays(today, -4) + ' 混合ワクチン1回目（サンプル）' }),
-    a({ id: 6, species: 'dog', breed: 'トイ・プードル', name: '2026-A2', sex: 'F', birth_date: pupBirth, microchip_no: '392141000123456', acquired_date: pupBirth, dam_id: 2, sire_id: 3, created_at: pupBirth + 'T00:00:00Z', microchip_implanted_date: C.addDays(today, -10), microchip_registered_date: null, medical_note: C.addDays(today, -4) + ' 混合ワクチン1回目（サンプル）' }),
-    a({ id: 7, species: 'dog', breed: 'トイ・プードル', name: 'プリン', sex: 'F', birth_date: '2025-06-01', microchip_no: '392141000123450', acquired_date: '2025-06-01', dam_id: 1, sire_id: 3,
-      disposed_type: 'sold', disposed_date: '2025-08-20', counterparty_name: '山田 花子', counterparty_reg_no: '埼玉県川口市', counterparty_legal_check: '一般飼い主・運転免許証で本人確認', explanation_done: 1, staff_name: '佐藤' }),
-  ];
-  const m = (id, dam, sire, md, bd, n, extra) => Object.assign({ id, dam_id: dam, sire_id: sire, sire_label: null, mating_date: md, due_date: C.addDays(md, 63), birth_date: bd, born_count: n, c_section: 0, dam_condition: '良好', newborn_condition: bd ? '健康' + n : null, note: null }, extra || {});
-  const matings = [
-    m(1, 1, 3, '2021-01-05', '2021-03-09', 3), m(2, 1, 3, '2022-01-10', '2022-03-14', 4), m(3, 1, 3, '2023-01-02', '2023-03-06', 2, { c_section: 1, note: '帝王切開・出生証明書あり' }),
-    m(4, 1, 3, '2024-01-08', '2024-03-11', 3), m(5, 1, 3, '2025-03-28', '2025-06-01', 3),
-    m(6, 2, 3, C.addDays(pupBirth, -63), pupBirth, 2),
+    a({ id: 1, species: 'dog', breed: 'トイ・プードル', name: 'モカ', sex: 'F', birth_date: '2019-03-10', acquired_date: '2019-05-20', microchip_no: '392141000123451' }),
+    a({ id: 2, species: 'dog', breed: 'トイ・プードル', name: 'ラテ', sex: 'F', birth_date: '2021-04-02', acquired_date: '2021-04-02', microchip_no: '392141000123452', dam: 'モカ' }),
+    a({ id: 3, species: 'dog', breed: 'トイ・プードル', name: 'ショコラ', sex: 'M', birth_date: '2020-08-15', acquired_date: '2020-10-20', microchip_no: '392141000123453' }),
+    a({ id: 4, species: 'cat', breed: 'スコティッシュフォールド', name: 'ココ', sex: 'F', birth_date: '2022-01-20', acquired_date: '2022-04-01', microchip_no: '392141000123454' }),
+    a({ id: 5, species: 'cat', breed: 'マンチカン', name: 'ルナ', sex: 'F', birth_date: '2023-06-05', acquired_date: '2023-06-05', microchip_no: '392141000123455' }),
+    a({ id: 6, species: 'cat', breed: 'ラグドール', name: 'レオ', sex: 'M', birth_date: '2024-02-14', acquired_date: '2024-05-01', microchip_no: '392141000123457' }),
+    a({ id: 7, species: 'cat', breed: 'マンチカン', name: '2026-C1', sex: 'M', birth_date: addDays(today, -110), acquired_date: addDays(today, -110), dam: 'ルナ' }),
+    a({ id: 8, species: 'dog', breed: 'トイ・プードル', name: '2026-A2', sex: 'F', birth_date: addDays(today, -52), acquired_date: addDays(today, -52), microchip_no: '392141000123456', microchip_implanted_date: addDays(today, -10), microchip_registered_date: null, dam: 'ラテ', sire: 'ショコラ' }),
   ];
   const health = [
-    { id: 1, animal_id: 1, check_date: '2025-10-01', vet_name: 'みどり動物病院', fit_for_breeding: 1, doc_uri: null, note: null },
-    { id: 2, animal_id: 2, check_date: C.addDays(today, -340), vet_name: 'みどり動物病院', fit_for_breeding: 1, doc_uri: null, note: null },
-    { id: 3, animal_id: 3, check_date: '2026-02-01', vet_name: 'みどり動物病院', fit_for_breeding: 1, doc_uri: null, note: null },
-    { id: 4, animal_id: 4, check_date: '2026-05-12', vet_name: 'みどり動物病院', fit_for_breeding: null, doc_uri: null, note: null },
+    { id: 1, animal_id: 1, check_date: addDays(today, -200), vet_name: 'みどり動物病院' },
+    { id: 2, animal_id: 2, check_date: addDays(today, -340), vet_name: 'みどり動物病院' },
+    { id: 3, animal_id: 3, check_date: addDays(today, -120), vet_name: 'みどり動物病院' },
+    { id: 4, animal_id: 4, check_date: addDays(today, -90), vet_name: 'みどり動物病院' },
+    { id: 5, animal_id: 5, check_date: addDays(today, -355), vet_name: 'みどり動物病院' },
   ];
-  const daily = [];
-  for (let i = 40; i >= 1; i--) {
-    if (i === 3 || i === 5) continue;
-    daily.push({ id: 100 + i, check_date: C.addDays(today, -i), cleaned: 1, disinfected: i % 7 === 0 ? 1 : 0, maintenance: 1, patrolled: 1, headcount: 6, abnormal_note: '異常なし', checker_name: '佐藤' });
-  }
-  // 品種ごとの説明の見本（サンプル文面。実際は事業者が自分の言葉で書く）
-  const breedProfiles = [Object.assign({ id: 1 }, C.defaultBreedProfile('dog', 'トイ・プードル'), {
-    body_size: '成犬時の体重はおよそ3kg前後、体高24〜28cm程度。個体差があります（サンプル）',
-    lifespan: '平均寿命はおよそ14〜16歳。高齢期は歯・目・関節の変化に注意（サンプル）',
-    housing: '室内飼育。サークルとトイレ、寝床を用意し、床は滑りにくい素材に。夏冬は室温管理を（サンプル）',
-    feeding: '子犬用総合栄養食を1日3〜4回。玉ねぎ・チョコレート・ぶどう等は与えない。新鮮な水を常に用意（サンプル）',
-    exercise: 'ワクチン完了後は1日2回程度の散歩と室内遊び。十分な睡眠時間を確保（サンプル）',
-    diseases: '膝蓋骨脱臼、外耳炎、歯周病など。混合ワクチン、フィラリア・ノミ・ダニ予防を動物病院で（サンプル）',
-    neuter_method_cost: '動物病院での避妊・去勢手術。生後6か月以降が目安、費用は病院により数万円程度（サンプル）',
-    breeding_control: '手術をしない場合は発情期に雌雄を分けて飼育する（サンプル）',
-    other: 'お迎え後1週間は環境に慣らす期間として静かに過ごす。困ったときは当犬舎へご相談ください（サンプル）',
-  })];
-  return { biz: { businessName: 'さくら犬舎', ownerName: '佐藤 さくら', registrationNo: '動愛第0123号', managerName: '佐藤 さくら', address: '埼玉県○○市' },
-    animals, matings, health, daily, breedProfiles, explanations: [], audit: [], next: 1000 };
+  return { animals, health, next: 1000 };
 }
 
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch (e) { S = seed(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const nid = () => ++S.next;
-const audit = (entity, id, action, before, after) => S.audit.unshift({ at: new Date().toISOString(), entity, entity_id: id, action, before, after });
 const byId = (id) => S.animals.find((x) => x.id === id);
 function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 1800); }
-const validDate = (v) => { try { C.parseDate(v); return true; } catch (e) { return false; } };
+const lastCheck = (a) => S.health.filter((h) => h.animal_id === a.id).map((h) => h.check_date).sort().pop() || null;
+
+function deadlinesFor(a) {
+  const out = [];
+  const hc = healthCheckStatus({ acquiredDate: a.acquired_date, lastCheckDate: lastCheck(a), today });
+  if (hc.required && hc.dueDate) out.push({ a, label: '健康診断', date: hc.dueDate });
+  const ms = microchipStatus({ birthDate: a.birth_date, acquiredDate: a.acquired_date, implantedDate: a.microchip_implanted_date, registeredDate: a.microchip_registered_date, today, hasChipNo: !!a.microchip_no });
+  if (ms.registerDue) out.push({ a, label: 'マイクロチップの登録', date: ms.registerDue });
+  else if (ms.implantDue) out.push({ a, label: 'マイクロチップの装着', date: ms.implantDue });
+  return out;
+}
+function alertsFor(a) {
+  const out = [];
+  const hc = healthCheckStatus({ acquiredDate: a.acquired_date, lastCheckDate: lastCheck(a), today });
+  if (hc.overdue) out.push('健康診断の期限切れ（' + hc.dueDate + '）');
+  else if (hc.required && hc.dueDate && daysBetween(today, hc.dueDate) <= 30) out.push('健診期限 ' + hc.dueDate);
+  out.push(...microchipStatus({ birthDate: a.birth_date, acquiredDate: a.acquired_date, implantedDate: a.microchip_implanted_date, registeredDate: a.microchip_registered_date, today, hasChipNo: !!a.microchip_no }).alerts);
+  return out;
+}
+const avatar = (a) => `<div class="av" style="background:${a.species === 'cat' ? '#9C8A7A' : '#7A9C91'}">${esc(a.name.slice(0, 1))}</div>`;
 
 let tab = 'animals';
 const TABS = [
   ['animals', 'うちの子', '<path d="M12 21c4 0 7-2.5 7-5.5S16 10 12 10s-7 2.5-7 5.5S8 21 12 21Z"/><circle cx="5" cy="8" r="2"/><circle cx="19" cy="8" r="2"/><circle cx="9" cy="4" r="2"/><circle cx="15" cy="4" r="2"/>'],
-  ['breeding', '繁殖', '<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/>'],
-  ['daily', '日次点検', '<rect x="4" y="4" width="16" height="17" rx="2"/><path d="m8 12 3 3 5-6"/>'],
-  ['export', '台帳出力', '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 13h6M10 17h6"/>'],
+  ['due', '期限', '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/>'],
+  ['docs', '書類', '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 13h6M10 17h6"/>'],
 ];
 function renderTabs() {
   $('tabs').innerHTML = TABS.map(([k, l, p]) => `<button data-tab="${k}" aria-current="${tab === k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${l}</button>`).join('');
   $('title').textContent = TABS.find((t) => t[0] === tab)[1];
 }
 
-function alertsFor(a) {
-  const out = [];
-  const last = S.health.filter((h) => h.animal_id === a.id).map((h) => h.check_date).sort().pop() || null;
-  const hc = C.healthCheckStatus({ acquiredDate: a.acquired_date, lastCheckDate: last, today });
-  if (hc.overdue) out.push('健康診断の期限切れ（' + hc.dueDate + '）');
-  else if (hc.required && hc.dueDate && C.daysBetween(today, hc.dueDate) <= 30) out.push('健診期限 ' + hc.dueDate);
-  if (!a.disposed_type) out.push(...C.microchipStatus({ birthDate: a.birth_date, acquiredDate: a.acquired_date, implantedDate: a.microchip_implanted_date, registeredDate: a.microchip_registered_date, today, hasChipNo: !!a.microchip_no }).alerts);
-  return out;
-}
-const avatar = (a) => a.photo_uri ? `<div class="av" style="background-image:url('${esc(a.photo_uri)}')"></div>` : `<div class="av" style="background:${a.species === 'cat' ? '#9C8A7A' : '#7A9C91'}">${esc(a.name.slice(0, 1))}</div>`;
-
 function viewAnimals() {
-  const list = S.animals.filter((a) => !a.disposed_type || a.disposed_type === 'lent');
-  const gone = S.animals.filter((a) => a.disposed_type && a.disposed_type !== 'lent');
-  const card = (a) => `<button class="card" data-act="animal" data-id="${a.id}">${avatar(a)}<div style="flex:1"><div class="t">${esc(a.name)}（${a.sex === 'F' ? '♀' : '♂'}）${a.disposed_type ? ' ' + DISP[a.disposed_type] + (a.disposed_type === 'lent' ? '中' : '済') : ''}</div>
+  const card = (a) => `<button class="card" data-act="animal" data-id="${a.id}">${avatar(a)}<div style="flex:1"><div class="t">${esc(a.name)}（${a.sex === 'F' ? '♀' : '♂'}）</div>
     <div class="s">${SP[a.species]}・${esc(a.breed)}・${esc(a.birth_date)}生</div>${alertsFor(a).map((t) => `<div class="w">! ${esc(t)}</div>`).join('')}</div></button>`;
-  return `<button class="btn" data-act="newAnimal">＋ 新しい子を登録</button>${list.map(card).join('') || '<p class="s">まだ登録された子はいません</p>'}
-    ${gone.length ? `<div class="h2">お迎え済み・お別れした子（記録は5年保存）</div>${gone.map(card).join('')}` : ''}`;
+  return `<div class="s" style="margin-bottom:8px">${S.animals.length}頭を登録中（アプリの無料版は10頭まで）</div><button class="btn" data-act="newAnimal">＋ 新しい子を登録</button>${S.animals.map(card).join('') || '<p class="s">まだ登録された子はいません</p>'}
+    <button class="btn o" data-act="reset" style="margin-top:16px">サンプルに戻す</button>`;
 }
 
-function viewBreeding() {
-  const rows = S.matings.slice().sort((x, y) => y.mating_date.localeCompare(x.mating_date));
-  return `<button class="btn" data-act="newMating">＋ 交配を記録</button>` + rows.map((m) => {
-    const d = byId(m.dam_id), s = m.sire_id ? byId(m.sire_id) : null;
-    return `<div class="card"><div class="t">${esc(d ? d.name : '?')} × ${esc(s ? s.name : m.sire_label || '—')}</div>
-      <div class="s">交配 ${esc(m.mating_date)}${m.due_date ? '　予定 ' + esc(m.due_date) : ''}</div>
-      ${m.birth_date ? `<div class="s">出産 ${esc(m.birth_date)}・${esc(m.born_count)}頭${m.c_section ? '・帝王切開' : ''}</div>` : `<button class="btn o" data-act="birth" data-id="${m.id}">出産を記録</button>`}</div>`;
+function viewDue() {
+  const rows = [].concat(...S.animals.map(deadlinesFor)).sort((x, y) => x.date.localeCompare(y.date));
+  if (!rows.length) return '<p class="s">期限のある項目はありません</p>';
+  return `<p class="s">健康診断（年1回）とマイクロチップ（装着・登録）の期限を、近い順に並べています。</p>` + rows.map((r) => {
+    const left = daysBetween(today, r.date);
+    const cls = left < 0 ? 'n' : left <= 30 ? 'w' : '';
+    const txt = left < 0 ? '期限切れ' : left === 0 ? '今日まで' : 'あと' + left + '日';
+    return `<button class="card" data-act="animal" data-id="${r.a.id}"><div class="dl" style="width:100%"><span class="badge ${cls}">${txt}</span><div style="flex:1"><div class="t">${esc(r.a.name)}（${SP[r.a.species]}）</div><div class="s">${esc(r.label)}　${esc(r.date)}</div></div></div></button>`;
   }).join('');
 }
 
-let dailyDate = today;
-function viewDaily() {
-  const done = new Set(S.daily.map((d) => d.check_date));
-  const days = []; for (let i = 6; i >= 0; i--) days.push(C.addDays(today, -i));
-  const c = S.daily.find((d) => d.check_date === dailyDate);
-  const v = c || { cleaned: 1, disinfected: 0, maintenance: 1, patrolled: 1, headcount: S.animals.filter((a) => !a.disposed_type).length, abnormal_note: '', checker_name: '' };
-  const missing = days.filter((d) => d < today && !done.has(d));
-  return `${missing.length ? `<div class="note wa">直近7日で未記録：${missing.map((d) => d.slice(5)).join('、')}</div>` : ''}
-    <div class="days">${days.map((d) => `<div class="${done.has(d) ? 'y' : d < today ? 'n' : ''}">${Number(d.slice(8))}<br>${done.has(d) ? '✓' : '–'}</div>`).join('')}</div>
-    <label class="f">日付<input id="dd" type="date" value="${esc(dailyDate)}"></label>
-    ${[['cleaned', '清掃'], ['disinfected', '消毒'], ['maintenance', '保守点検（ケージ・設備）'], ['patrolled', '巡回して動物の数と状態を確認']].map(([k, l]) => `<label class="tg">${l}<input type="checkbox" id="d_${k}" ${v[k] ? 'checked' : ''}></label>`).join('')}
-    <label class="f">動物の数<input id="d_head" inputmode="numeric" value="${esc(v.headcount)}"></label>
-    <label class="f">異常の有無・対応<input id="d_note" value="${esc(v.abnormal_note)}" placeholder="異常なし"></label>
-    <label class="f">点検者<input id="d_who" value="${esc(v.checker_name)}"></label>
-    <button class="btn" data-act="saveDaily">${c ? '更新する' : '記録する'}</button>${c ? '<p class="s" style="text-align:center">この日は記録済みです</p>' : ''}`;
-}
-
-function viewExport() {
-  return `<div class="h2" style="margin-top:4px">立入検査用の台帳</div>
-    <button class="btn" data-act="pdf" data-kind="ledger">動物に関する帳簿（犬猫・個体ごと）</button>
-    <button class="btn" data-act="pdf" data-kind="breeding">繁殖実施状況記録台帳</button>
-    <label class="f">点検台帳の対象月<input id="month" type="month" value="${today.slice(0, 7)}"></label>
-    <button class="btn" data-act="pdf" data-kind="daily">点検状況記録台帳</button>
-    <div class="h2">定期報告（毎年4/1〜5/30提出）</div>
-    <label class="f">対象年度（4月〜翌3月）<input id="fy" inputmode="numeric" value="${C.fiscalYearOf(today) - 1}"></label>
-    <button class="btn o" data-act="pdf" data-kind="annual">定期報告の集計</button>
-    <div class="h2">修正履歴（直近）</div>
-    ${S.audit.slice(0, 8).map((l) => `<div class="log">${esc(l.at.slice(0, 16).replace('T', ' '))}　${esc(l.entity)} #${esc(l.entity_id)} ${esc(l.action)}</div>`).join('') || '<p class="s">まだ変更はありません</p>'}
-    <button class="btn o" data-act="reset" style="margin-top:16px">サンプルに戻す</button>`;
+const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function viewDocs() {
+  const row = (t) => `<div class="lock">${LOCK}<div class="t" style="font-weight:600">${t}</div></div>`;
+  return `<p class="s">アプリでは、記録から次の書類を作って、PDFで見せたり渡したりできます。体験版では作れません。</p>
+    <div class="h2">立入検査用の台帳</div>${row('動物に関する帳簿')}${row('繁殖実施状況記録台帳')}${row('点検状況記録台帳')}
+    <div class="h2">定期報告</div>${row('定期報告の集計')}
+    <div class="h2">お迎えの日</div>${row('販売時の説明書（署名つき）')}
+    <div class="h2">Excel用</div>${row('帳簿のCSV')}
+    <div class="note ok" style="margin-top:16px;text-align:center">詳しい機能は、無料で使えるアプリで。<br>飼養中の10頭までは無料です。</div>
+    <a class="cta" href="../#signup">アプリの発売・予約開始のお知らせを受け取る</a>`;
 }
 
 function render() {
   renderTabs();
-  $('main').innerHTML = ({ animals: viewAnimals, breeding: viewBreeding, daily: viewDaily, export: viewExport })[tab]();
+  $('main').innerHTML = ({ animals: viewAnimals, due: viewDue, docs: viewDocs })[tab]();
 }
 
-// ---------- シート ----------
 function openSheet(title, html) { $('stitle').textContent = title; $('sbody').innerHTML = html; $('sheet').classList.add('on'); $('sbody').scrollTop = 0; }
 function closeSheet() { $('sheet').classList.remove('on'); }
 const note = (kind, lines) => lines.length ? `<div class="note ${kind}">${lines.map((l) => (kind === 'e' ? '✕ ' : kind === 'ok' ? '✓ ' : '! ') + esc(l)).join('<br>')}</div>` : '';
@@ -716,302 +246,79 @@ const val = (id) => ($(id) ? $(id).value.trim() : '');
 const chips = (name, cur, opts) => `<div class="chips" data-chips="${name}">${opts.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
 const chipVal = (name) => { const b = document.querySelector(`[data-chips="${name}"] [aria-pressed=true]`); return b ? b.dataset.v : null; };
 
-let photo = null;
-function newAnimalForm(pre) {
-  pre = pre || {}; photo = null;
-  const dam = pre.damId ? byId(pre.damId) : null;
-  openSheet(pre.damId ? '生まれた子を登録' : '新しい子を登録', `<div id="nerr"></div>
-    <label class="f">写真（撮影の代わりにファイル選択）<input type="file" accept="image/*" id="nphoto"></label>
-    <span class="s">動物の種類</span>${chips('sp', dam ? dam.species : 'dog', [['dog', '犬'], ['cat', '猫']])}
-    <label class="f">品種<input id="nbreed" value="${esc(dam ? dam.breed : '')}" placeholder="トイ・プードル"></label>
+function newAnimalForm() {
+  openSheet('新しい子を登録', `<div id="nerr"></div>
+    <span class="s">動物の種類</span>${chips('sp', 'dog', [['dog', '犬'], ['cat', '猫']])}
+    <label class="f">品種<input id="nbreed" placeholder="トイ・プードル／マンチカン"></label>
     <label class="f">名前・識別名<input id="nname" placeholder="2026-B1"></label>
     <span class="s">性別</span>${chips('sex', 'F', [['F', '雌'], ['M', '雄']])}
-    <label class="f">生年月日<input id="nbirth" type="date" value="${esc(pre.birthDate || '')}"></label>
-    <label class="tg">生年月日は推定（輸入等で不明）<input type="checkbox" id="nest"></label>
-    <label class="f">マイクロチップ番号（15桁）<input id="nmc" inputmode="numeric" maxlength="15"></label>
-    <label class="tg">自家繁殖<input type="checkbox" id="nself" checked></label>
-    <label class="f">繁殖者の氏名（名称）<input id="nbr" value="${esc(S.biz.businessName)}"></label>
-    <label class="f">繁殖者の登録番号または所在地<input id="nbrno" value="${esc(S.biz.registrationNo)}"></label>
-    <label class="f">所有・占有を始めた日<input id="nacq" type="date" value="${esc(pre.birthDate || today)}"></label>
-    <div id="nsrc" hidden><label class="f">仕入先（販売・譲渡した者）<input id="nsname"></label><label class="f">仕入先の登録番号または所在地<input id="nsno"></label></div>
-    <button class="btn" data-act="saveAnimal" data-dam="${pre.damId || ''}" data-sire="${pre.sireId || ''}" data-more="0">保存</button>
-    ${pre.damId ? `<button class="btn o" data-act="saveAnimal" data-dam="${pre.damId}" data-sire="${pre.sireId || ''}" data-more="1">保存して同腹の次の子を入力</button>` : ''}`);
+    <label class="f">生年月日<input id="nbirth" type="date"></label>
+    <label class="f">マイクロチップ番号（15桁・あとから入れてもOK）<input id="nmc" inputmode="numeric" maxlength="15"></label>
+    <label class="f">所有・占有を始めた日<input id="nacq" type="date" value="${today}"></label>
+    <button class="btn" data-act="saveAnimal">保存</button>`);
 }
-function saveAnimal(btn) {
-  const errs = [];
-  const mc = val('nmc'), self = $('nself').checked;
+function saveAnimal() {
+  const errs = [], mc = val('nmc');
   if (!val('nbreed')) errs.push('品種を入力してください');
   if (!val('nname')) errs.push('名前（識別名）を入力してください');
   if (!validDate(val('nbirth'))) errs.push('生年月日を入力してください');
   if (!validDate(val('nacq'))) errs.push('所有を始めた日を入力してください');
-  if (!self && !val('nsname')) errs.push('仕入先を入力してください');
   if (mc && !/^\d{15}$/.test(mc)) errs.push('マイクロチップ番号は15桁の数字です');
   if (mc && S.animals.some((a) => a.microchip_no === mc)) errs.push('このマイクロチップ番号は登録済みです');
   $('nerr').innerHTML = note('e', errs);
   if (errs.length) { $('sbody').scrollTop = 0; return; }
-  const now = new Date().toISOString();
-  const a = { id: nid(), species: chipVal('sp'), breed: val('nbreed'), name: val('nname'), sex: chipVal('sex'), birth_date: val('nbirth'), birth_date_estimated: $('nest').checked ? 1 : 0,
-    microchip_no: mc || null, breeder_name: val('nbr'), breeder_reg_no: val('nbrno') || null, acquired_date: val('nacq'), source_name: self ? null : val('nsname'), source_reg_no: self ? null : val('nsno') || null,
-    photo_uri: photo, dam_id: btn.dataset.dam ? Number(btn.dataset.dam) : null, sire_id: btn.dataset.sire ? Number(btn.dataset.sire) : null, breeding_retired_date: null, disposed_type: null, disposed_date: null,
-    counterparty_name: null, counterparty_reg_no: null, counterparty_legal_check: null, explanation_done: null, staff_name: null, lend_purpose_period: null, death_cause: null, created_at: now, updated_at: now };
-  S.animals.push(a); audit('animals', a.id, 'insert', null, a); save(); render();
-  toast(a.name + ' を登録しました');
-  if (btn.dataset.more === '1') { $('nname').value = ''; $('nmc').value = ''; $('nphoto').value = ''; photo = null; $('nerr').innerHTML = note('ok', [a.name + ' を保存。次の子を入力できます']); $('sbody').scrollTop = 0; }
-  else closeSheet();
+  const a = { id: nid(), species: chipVal('sp'), breed: val('nbreed'), name: val('nname'), sex: chipVal('sex'), birth_date: val('nbirth'), microchip_no: mc || null, acquired_date: val('nacq'), microchip_implanted_date: null, microchip_registered_date: null, dam: null, sire: null };
+  S.animals.push(a); save(); render(); closeSheet(); toast(a.name + ' を登録しました');
 }
 
 function animalSheet(id, mode, msg) {
   const a = byId(id); if (!a) return closeSheet();
   const hs = S.health.filter((h) => h.animal_id === id).sort((x, y) => y.check_date.localeCompare(x.check_date));
-  const logs = S.audit.filter((l) => l.entity === 'animals' && l.entity_id === id).slice(0, 6);
-  const dam = a.dam_id ? byId(a.dam_id) : null, sire = a.sire_id ? byId(a.sire_id) : null;
   let body = `${msg || ''}<div class="card" style="display:flex;gap:12px">${avatar(a)}<div><div class="t">${esc(a.name)}（${a.sex === 'F' ? '雌' : '雄'}）</div>
-    <div class="s">${SP[a.species]}・${esc(a.breed)}・${esc(a.birth_date)}生${a.birth_date_estimated ? '（推定）' : ''}・${C.ageInYears(a.birth_date, today)}歳</div>
-    <div class="s">MC：${esc(a.microchip_no || '未入力')}　装着 ${esc(a.microchip_implanted_date || '—')}　登録 ${esc(a.microchip_registered_date || '—')}</div><div class="s">繁殖者：${esc(a.breeder_name)} ${esc(a.breeder_reg_no)}</div>
-    <div class="s">所有開始：${esc(a.acquired_date)}　仕入先：${esc(a.source_name || '自家繁殖')}</div>
-    ${dam || sire ? `<div class="s">母：${esc(dam ? dam.name : '—')}　父：${esc(sire ? sire.name : '—')}</div>` : ''}
-    ${a.breeding_retired_date ? `<div class="s">繁殖を卒業：${esc(a.breeding_retired_date)}</div>` : ''}
-    ${a.disposed_type ? `<div class="s"><b>${DISP[a.disposed_type]}：${esc(a.disposed_date)} ${esc(a.counterparty_name)} ${esc(a.death_cause)}</b></div>` : ''}</div></div>
-    ${alertsFor(a).map((t) => `<div class="w">! ${esc(t)}</div>`).join('')}`;
-  const exps = (S.explanations || []).filter((e) => e.animal_id === id).sort((x, y) => y.explained_on.localeCompare(x.explained_on));
-  const signed = exps.find((e) => e.signature_svg);
-  if (mode === 'dispose') {
-    body += `<div class="card"><div id="xerr"></div><span class="s">区分</span>${chips('dt', 'sold', Object.entries(DISP))}
-      <label class="f">日付<input id="xdate" type="date" value="${today}"></label>
-      <div id="xparty"><label class="f">相手方の氏名（名称）<input id="xname" value="${esc(signed ? signed.buyer_name : '')}"></label><label class="f">相手方の登録番号または所在地<input id="xreg" value="${esc(signed ? signed.buyer_address : '')}"></label>
-      <label class="f">相手方が関係法令に違反していないことの確認状況<input id="xlegal" placeholder="一般飼い主・身分証で本人確認"></label></div>
-      <div id="xsold">${signed ? `<div class="note ok">✓ ${esc(signed.explained_on)} に ${esc(signed.buyer_name)} 様へ説明し、署名をもらっています</div>` : ''}<label class="tg">対面説明・現物確認を実施し、顧客の確認を得た<input type="checkbox" id="xexp" ${signed ? 'checked' : ''}></label><label class="f">販売を担当した者の氏名<input id="xstaff" value="${esc(signed ? signed.staff_name : '')}"></label></div>
-      <div id="xlent" hidden><label class="f">貸出しの目的及び期間<input id="xlend"></label></div>
-      <div id="xdied" hidden><label class="f">亡くなった原因（帳簿に記載します）<input id="xcause"></label></div>
-      <button class="btn" data-act="saveDispose" data-id="${id}">記録する</button><button class="btn o" data-act="animal" data-id="${id}">キャンセル</button></div>`;
-  } else if (mode === 'health') {
+    <div class="s">${SP[a.species]}・${esc(a.breed)}・${esc(a.birth_date)}生・${ageInYears(a.birth_date, today)}歳</div>
+    <div class="s">MC：${esc(a.microchip_no || '未入力')}　装着 ${esc(a.microchip_implanted_date || '—')}　登録 ${esc(a.microchip_registered_date || '—')}</div>
+    <div class="s">所有開始：${esc(a.acquired_date)}</div>
+    ${a.dam || a.sire ? `<div class="s">母：${esc(a.dam || '—')}　父：${esc(a.sire || '—')}</div>` : ''}</div></div>
+    ${alertsFor(a).map((t) => `<div class="w" style="margin-bottom:6px">! ${esc(t)}</div>`).join('')}`;
+  if (mode === 'health') {
     body += `<div class="card"><label class="f">受診日<input id="hdate" type="date" value="${today}"></label><label class="f">獣医師・動物病院<input id="hvet" value="みどり動物病院"></label>
-      <label class="tg">この子は繁殖をしている（繁殖してよいかも診断）<input type="checkbox" id="hbr" ${a.sex === 'F' || a.sex === 'M' ? 'checked' : ''}></label><label class="tg">引き続き繁殖が可能と診断<input type="checkbox" id="hfit" checked></label>
-      <label class="f">メモ<input id="hnote"></label><button class="btn" data-act="saveHealth" data-id="${id}">記録する</button><button class="btn o" data-act="animal" data-id="${id}">キャンセル</button></div>`;
+      <button class="btn" data-act="saveHealth" data-id="${id}">記録する</button><button class="btn o" data-act="animal" data-id="${id}">キャンセル</button></div>`;
   } else if (mode === 'chip') {
     body += `<div class="card"><div id="cerr"></div><label class="f">マイクロチップ番号（15桁）<input id="cno" inputmode="numeric" maxlength="15" value="${esc(a.microchip_no || '')}"></label>
       <label class="f">装着日<input id="cimp" type="date" value="${esc(a.microchip_implanted_date || today)}"></label>
       <label class="f">環境省データベースへの登録日（未登録なら空欄）<input id="creg" type="date" value="${esc(a.microchip_registered_date || '')}"></label>
       <p class="s">装着から30日以内、または販売の日のいずれか早い日までに登録が必要です</p>
       <button class="btn" data-act="saveChip" data-id="${id}">記録する</button><button class="btn o" data-act="animal" data-id="${id}">キャンセル</button></div>`;
+  } else if (mode === 'del') {
+    body += `<div class="card"><p class="s">${esc(a.name)} の登録を取り消します。</p><button class="btn d" data-act="doDelete" data-id="${id}">取り消す</button><button class="btn o" data-act="animal" data-id="${id}">キャンセル</button></div>`;
   } else {
-    if (!a.disposed_type) body += `<button class="btn" data-act="explain" data-id="${id}">お迎えの説明書を作る（新しい飼い主さんの署名）</button>`;
-    if (!a.disposed_type || a.disposed_type === 'lent') body += `<button class="btn ${a.disposed_type ? '' : 'o'}" data-act="dispose" data-id="${id}">お迎え（販売・引渡し）・お別れを記録</button>`;
-    body += `<button class="btn o" data-act="health" data-id="${id}">健康診断を記録</button>`;
-    if (!a.disposed_type) body += `<button class="btn o" data-act="chip" data-id="${id}">マイクロチップの装着・登録を記録</button>`;
-    if (a.sex === 'F' && !a.breeding_retired_date && !a.disposed_type) body += `<button class="btn o" data-act="retire" data-id="${id}">繁殖を卒業する（引退）</button>`;
+    body += `<button class="btn o" data-act="health" data-id="${id}">健康診断を記録</button><button class="btn o" data-act="chip" data-id="${id}">マイクロチップの装着・登録を記録</button>`;
   }
-  body += `<div class="h2">お迎えの説明書</div>${exps.map((e) => `<div class="card"><div class="t">${esc(e.explained_on)}　${esc(e.buyer_name)}</div><div class="s">${e.signature_svg ? '署名あり' : '署名なし'}　説明者：${esc(e.staff_name || '—')}</div><button class="btn o" data-act="showExp" data-id="${e.id}">説明書を表示</button></div>`).join('') || '<p class="s">まだありません</p>'}
-    <div class="h2">健康診断（年1回以上）</div>${hs.map((h) => `<div class="card"><div class="t">${esc(h.check_date)}</div><div class="s">${esc(h.vet_name)}${h.fit_for_breeding == null ? '' : h.fit_for_breeding ? '・繁殖可' : '・繁殖不可'} ${esc(h.note)}</div></div>`).join('') || '<p class="s">記録なし</p>'}
-    <div class="h2">修正履歴</div>${logs.map((l) => `<div class="log">${esc(l.at.slice(0, 16).replace('T', ' '))} ${esc(l.action)}${l.after ? '：' + esc(Object.keys(l.after).slice(0, 4).join(', ')) : ''}</div>`).join('') || '<p class="s">サンプル登録時のまま</p>'}
-    <button class="btn d" data-act="delete" data-id="${id}" style="margin-top:18px">この子の登録を取り消す（まちがえて登録したとき）</button>`;
+  body += `<div class="h2">健康診断（年1回以上）</div>${hs.map((h) => `<div class="card"><div class="t">${esc(h.check_date)}</div><div class="s">${esc(h.vet_name)}</div></div>`).join('') || '<p class="s">記録なし</p>'}
+    ${mode ? '' : `<button class="btn d" data-act="del" data-id="${id}" style="margin-top:18px">この子の登録を取り消す</button>`}`;
   openSheet(a.name, body);
-  if (mode === 'dispose') syncDispose();
-}
-function syncDispose() {
-  const t = chipVal('dt');
-  $('xparty').hidden = t === 'died'; $('xsold').hidden = t !== 'sold'; $('xlent').hidden = t !== 'lent'; $('xdied').hidden = t !== 'died';
-}
-function saveDispose(id) {
-  const a = byId(id), t = chipVal('dt'), date = val('xdate'), errs = [], warns = [];
-  if (!validDate(date)) errs.push('日付を入力してください');
-  else if (t === 'sold' || t === 'transferred') {
-    const signedExp = (S.explanations || []).some((e) => e.animal_id === id && e.signature_svg);
-    const v = C.checkSale({ birthDate: a.birth_date, saleDate: date, microchipNo: a.microchip_no, microchipRegisteredDate: a.microchip_registered_date, explanationSigned: t === 'sold' ? signedExp : undefined });
-    if (!v.ok) errs.push(...v.reasons); else warns.push(...v.warnings);
-  }
-  if (t !== 'died' && !val('xname')) errs.push('相手方の氏名（名称）を入力してください');
-  if (t === 'sold' && !$('xexp').checked) errs.push('対面説明・現物確認と顧客の確認（署名等）が必要です');
-  if (t === 'died' && !val('xcause')) errs.push('亡くなった原因を入力してください（帳簿に必要です）');
-  if (errs.length) { $('xerr').innerHTML = note('e', errs); $('xerr').scrollIntoView({ block: 'center' }); return; }
-  const patch = { disposed_type: t, disposed_date: date, counterparty_name: t === 'died' ? null : val('xname'), counterparty_reg_no: t === 'died' ? null : val('xreg') || null,
-    counterparty_legal_check: t === 'died' ? null : val('xlegal') || null, explanation_done: t === 'sold' ? 1 : null, staff_name: t === 'sold' ? val('xstaff') || null : null,
-    lend_purpose_period: t === 'lent' ? val('xlend') || null : null, death_cause: t === 'died' ? val('xcause') : null, updated_at: new Date().toISOString() };
-  const before = Object.assign({}, a); Object.assign(a, patch); audit('animals', id, 'update', before, patch); save(); render();
-  animalSheet(id, null, note('ok', [DISP[t] + 'を記録しました', ...warns]));
 }
 
-// ---------- 販売時説明書 ----------
-const PROFILE_FIELD = { 2: 'body_size', 3: 'lifespan', 4: 'housing', 5: 'feeding', 6: 'exercise', 7: 'diseases', 8: 'neuter_method_cost', 9: 'breeding_control', 10: 'regulations', 18: 'other' };
-const ANIMAL_FIELD = { 13: 'neuter_status', 15: 'owner_name', 16: 'medical_note', 17: 'genetic_note' };
-function profileFor(a) {
-  S.breedProfiles = S.breedProfiles || [];
-  let p = S.breedProfiles.find((x) => x.species === a.species && x.breed === a.breed);
-  if (!p) { p = Object.assign({ id: nid() }, C.defaultBreedProfile(a.species, a.breed)); S.breedProfiles.push(p); save(); }
-  return p;
-}
-function itemsFor(a) {
-  return C.buildExplanationItems({ animal: a, profile: profileFor(a), dam: a.dam_id ? byId(a.dam_id) : null, sire: a.sire_id ? byId(a.sire_id) : null });
-}
-let expDraft = {};
-function explainSheet(id, editNo) {
-  const a = byId(id), items = itemsFor(a), unf = C.unfilledItems(items);
-  const keep = (k) => (document.getElementById(k) ? document.getElementById(k).value : expDraft[k] || '');
-  ['ebuyer', 'eaddr', 'estaff', 'edate'].forEach((k) => (expDraft[k] = keep(k)));
-  openSheet('お迎えの説明書', `<p class="s">${esc(a.name)}（${esc(a.breed)}）の説明書です。品種共通の項目は「${esc(a.breed)}」の見本として保存され、次の子から自動で入ります。黄色は未記入です。</p>
-    <div id="eerr"></div>
-    ${items.map((it) => {
-      const editable = PROFILE_FIELD[it.no] || ANIMAL_FIELD[it.no];
-      const miss = unf.includes(it.no);
-      const body = editNo === it.no
-        ? `<label class="f">内容<textarea id="edraft" rows="4">${esc(it.content.includes('【要記入】') ? '' : it.content)}</textarea></label><button class="btn" data-act="saveItem" data-id="${id}" data-no="${it.no}">この内容にする</button>`
-        : `<div style="margin-top:4px;color:${miss ? 'var(--warn)' : 'inherit'}">${esc(it.content)}</div>${editable ? `<button class="lnk" data-act="editItem" data-id="${id}" data-no="${it.no}">編集</button>` : ''}`;
-      return `<div class="card" id="item${it.no}"><div class="s">${it.no}. ${esc(it.title)}${PROFILE_FIELD[it.no] ? '（品種共通）' : ''}</div>${body}</div>`;
-    }).join('')}
-    <div class="h2">新しい飼い主さんの確認</div>
-    <label class="f">説明日<input id="edate" type="date" value="${esc(expDraft.edate || today)}"></label>
-    <label class="f">説明者（販売担当者）<input id="estaff" value="${esc(expDraft.estaff || '')}"></label>
-    <label class="f">新しい飼い主さんのお名前（購入者）<input id="ebuyer" value="${esc(expDraft.ebuyer || '')}"></label>
-    <label class="f">新しい飼い主さんのご住所<input id="eaddr" value="${esc(expDraft.eaddr || '')}"></label>
-    <span class="s">事業所で現物を確認し、上記の説明を受けたことの署名（指やマウスで書く）</span>
-    <canvas id="sig" style="display:block;width:100%;height:150px;background:#fff;border:1px solid var(--line);border-radius:8px;touch-action:none;margin-top:4px"></canvas>
-    <button class="lnk" data-act="clearSig" style="float:right">書き直す</button><div style="clear:both"></div>
-    <button class="btn" data-act="saveExplain" data-id="${id}">署名を保存して説明書を作成</button>`);
-  setupSig();
-  if (editNo) { const el = $('item' + editNo); if (el) el.scrollIntoView({ block: 'center' }); const t = $('edraft'); if (t) t.focus(); }
-}
-let sigPaths = [], sigSize = { w: 300, h: 150 };
-function setupSig() {
-  const c = $('sig'); sigPaths = [];
-  const r = c.getBoundingClientRect(); sigSize = { w: Math.round(r.width), h: Math.round(r.height) };
-  c.width = sigSize.w * 2; c.height = sigSize.h * 2;
-  const g = c.getContext('2d'); g.scale(2, 2); g.lineWidth = 2.5; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#111';
-  let drawing = false, last = null;
-  const pt = (e) => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-  c.onpointerdown = (e) => { drawing = true; c.setPointerCapture(e.pointerId); last = pt(e); sigPaths.push('M' + last[0].toFixed(1) + ',' + last[1].toFixed(1)); };
-  c.onpointermove = (e) => { if (!drawing) return; const p = pt(e); g.beginPath(); g.moveTo(last[0], last[1]); g.lineTo(p[0], p[1]); g.stroke(); last = p; sigPaths[sigPaths.length - 1] += ' L' + p[0].toFixed(1) + ',' + p[1].toFixed(1); };
-  c.onpointerup = c.onpointercancel = () => { drawing = false; };
-}
-function saveExplain(id) {
-  const a = byId(id), items = itemsFor(a), errs = [];
-  const unf = C.unfilledItems(items);
-  if (unf.length) errs.push('未記入の項目があります：' + unf.join('、'));
-  if (!val('ebuyer')) errs.push('新しい飼い主さんのお名前を入力してください');
-  if (!validDate(val('edate'))) errs.push('説明日を入力してください');
-  if (!sigPaths.length) errs.push('新しい飼い主さんに署名をもらってください');
-  if (errs.length) { $('eerr').innerHTML = note('e', errs); $('sbody').scrollTop = 0; return; }
-  const e = { id: nid(), animal_id: id, explained_on: val('edate'), buyer_name: val('ebuyer'), buyer_address: val('eaddr') || null, staff_name: val('estaff') || null,
-    items_json: JSON.stringify(items), signature_svg: JSON.stringify({ w: sigSize.w, h: sigSize.h, d: sigPaths }), created_at: new Date().toISOString() };
-  S.explanations = S.explanations || []; S.explanations.push(e); audit('explanations', e.id, 'insert', null, { buyer_name: e.buyer_name }); save(); render();
-  expDraft = {};
-  showExplanation(e.id, '説明書を作成しました。アプリではこのPDFを新しい飼い主さんに渡し、控えを5年保存します。');
-}
-function showExplanation(expId, msg) {
-  const e = S.explanations.find((x) => x.id === expId), a = byId(e.animal_id);
-  const html = C.explanationHtml(S.biz, e, a);
-  pdfPreview.last = html;
-  openSheet('お迎えの説明書', `${msg ? note('ok', [msg]) : ''}<iframe sandbox="" title="販売時説明書" id="pv"></iframe>
-    <button class="btn o" data-act="copyHtml">説明書のHTMLをコピー</button><button class="btn o" data-act="animal" data-id="${a.id}">この子の記録に戻る</button>`);
-  $('pv').srcdoc = html.replace('</head>', '<style>body{min-width:640px}</style></head>');
-}
-
-function matingForm() {
-  const fem = S.animals.filter((a) => a.sex === 'F' && !a.breeding_retired_date && !a.disposed_type && C.daysBetween(a.birth_date, today) > 180);
-  openSheet('交配を記録', `<label class="f">交配日<input id="mdate" type="date" value="${today}"></label>
-    <label class="f">雌<select id="mdam"><option value="">選んでください</option>${fem.map((a) => `<option value="${a.id}">${esc(a.name)}（${SP[a.species]}・${C.ageInYears(a.birth_date, today)}歳）</option>`).join('')}</select></label>
-    <div id="mverdict"></div>
-    <label class="f">雄<select id="msire"></select></label>
-    <label class="f">自舎以外の雄の場合（名前・登録番号等）<input id="mlabel"></label>
-    <button class="btn" data-act="saveMating" id="msave" disabled>記録する</button>`);
-  syncMating();
-}
-let mOk = false;
-function syncMating() {
-  const dam = byId(Number(val('mdam'))), date = val('mdate');
-  const males = S.animals.filter((a) => a.sex === 'M' && !a.disposed_type && (!dam || a.species === dam.species));
-  const cur = val('msire');
-  $('msire').innerHTML = `<option value="">—</option>` + males.map((a) => `<option value="${a.id}" ${String(a.id) === cur ? 'selected' : ''}>${esc(a.name)}（${esc(a.breed)}）</option>`).join('');
-  mOk = false; let html = '';
-  if (dam && validDate(date)) {
-    const births = S.matings.filter((m) => m.dam_id === dam.id && m.birth_date && (m.born_count || 0) > 0).map((m) => m.birth_date);
-    const v = C.checkMating({ species: dam.species, damBirthDate: dam.birth_date, matingDate: date, birthDates: births });
-    const info = `交配時 ${C.ageInYears(dam.birth_date, date)}歳・これまでの出産 ${births.filter((d) => d < date).length}回`;
-    html = v.ok ? note(v.warnings.length ? 'wa' : 'ok', v.warnings.length ? [info, ...v.warnings] : [info + '：交配できます']) : note('e', [info, ...v.reasons]);
-    mOk = v.ok;
-  }
-  $('mverdict').innerHTML = html;
-  $('msave').disabled = !(mOk && (val('msire') || val('mlabel')));
-}
-function saveMating() {
-  const dam = byId(Number(val('mdam'))), date = val('mdate'), sire = val('msire');
-  const m = { id: nid(), dam_id: dam.id, sire_id: sire ? Number(sire) : null, sire_label: sire ? null : val('mlabel'), mating_date: date, due_date: C.addDays(date, dam.species === 'dog' ? 63 : 65),
-    birth_date: null, born_count: null, c_section: 0, dam_condition: null, newborn_condition: null, note: null };
-  S.matings.push(m); audit('matings', m.id, 'insert', null, m); save(); closeSheet(); tab = 'breeding'; render(); toast('交配を記録。出産予定 ' + m.due_date);
-}
-function birthForm(id) {
-  openSheet('出産を記録', `<label class="f">出産日<input id="bdate" type="date" value="${today}"></label><label class="f">出産数<input id="bnum" inputmode="numeric"></label>
-    <label class="tg">帝王切開（出生証明書・診断書を5年保存）<input type="checkbox" id="bcs"></label>
-    <label class="f">出産後の雌の状態<input id="bdam" value="良好"></label><label class="f">新生子の状態（健康・疾病等・死亡等）<input id="bnew" placeholder="健康4・死亡1"></label>
-    <button class="btn" data-act="saveBirth" data-id="${id}">保存</button>`);
-}
-function saveBirth(id) {
-  const m = S.matings.find((x) => x.id === id), n = Number(val('bnum')) || 0, date = val('bdate');
-  if (!validDate(date)) return toast('出産日を入力してください');
-  const patch = { birth_date: date, born_count: n, c_section: $('bcs').checked ? 1 : 0, dam_condition: val('bdam') || null, newborn_condition: val('bnew') || null };
-  const before = Object.assign({}, m); Object.assign(m, patch); audit('matings', id, 'update', before, patch); save(); render();
-  if (n > 0) openSheet('子の登録', `${note('ok', ['出産を記録しました（' + n + '頭）'])}<p>生まれた子たちを、続けてうちの子として登録しますか？</p>
-    <button class="btn" data-act="litter" data-dam="${m.dam_id}" data-sire="${m.sire_id || ''}" data-birth="${date}">子を登録する</button><button class="btn o" data-act="close">あとで</button>`);
-  else closeSheet();
-}
-
-function confirmSheet(title, text, act, id) {
-  openSheet(title, `<p>${esc(text)}</p><button class="btn d" data-act="${act}" data-id="${id}">${esc(title)}</button><button class="btn o" data-act="animal" data-id="${id}">キャンセル</button>`);
-}
-
-function pdfPreview(kind) {
-  if (!S.biz.businessName || !S.biz.registrationNo) return settingsSheet('台帳に印字する事業所名と登録番号を先に入力してください');
-  let html, title;
-  if (kind === 'ledger') { title = '動物に関する帳簿'; html = C.animalLedgerHtml(S.biz, S.animals.slice().sort((x, y) => x.acquired_date.localeCompare(y.acquired_date))); }
-  if (kind === 'breeding') {
-    title = '繁殖実施状況記録台帳';
-    const ms = S.matings.slice().sort((x, y) => x.mating_date.localeCompare(y.mating_date));
-    const map = new Map(S.animals.map((a) => [a.id, a]));
-    html = C.breedingLedgerHtml(S.biz, ms, map, (dam, upTo) => ms.filter((m) => m.dam_id === dam && m.birth_date && m.birth_date <= upTo && (m.born_count || 0) > 0).length);
-  }
-  if (kind === 'daily') { const mo = val('month') || today.slice(0, 7); title = '点検状況記録台帳 ' + mo; html = C.dailyCheckLedgerHtml(S.biz, mo, S.daily.filter((d) => d.check_date.startsWith(mo)).sort((x, y) => x.check_date.localeCompare(y.check_date))); }
-  if (kind === 'annual') { const fy = Number(val('fy')) || C.fiscalYearOf(today) - 1; title = '定期報告 ' + fy + '年度'; html = C.annualReportHtml(S.biz, fy, C.buildAnnualReport(S.animals, fy)); }
-  pdfPreview.last = html;
-  openSheet(title, `<p class="s">アプリではこの内容がPDFになり、共有シート（AirDrop・メール・印刷）に渡ります。横長の表は横スクロールで確認できます。</p>
-    <iframe sandbox="" title="${esc(title)}" id="pv"></iframe><button class="btn o" data-act="copyHtml">台帳のHTMLをコピー</button>`);
-  $('pv').srcdoc = html.replace('</head>', '<style>body{min-width:' + (kind === 'daily' ? 640 : 980) + 'px}</style></head>');
-}
-
-function settingsSheet(msg) {
-  const b = S.biz;
-  openSheet('事業所情報', `${msg ? note('wa', [msg]) : ''}${[['businessName', '事業所の名称'], ['ownerName', '氏名（法人は名称）'], ['registrationNo', '第一種動物取扱業 登録番号'], ['managerName', '動物取扱責任者'], ['address', '事業所の所在地']]
-    .map(([k, l]) => `<label class="f">${l}<input id="b_${k}" value="${esc(b[k])}"></label>`).join('')}<button class="btn" data-act="saveBiz">保存</button>`);
-}
-
-// ---------- イベント ----------
 document.addEventListener('click', (e) => {
   const chip = e.target.closest('[data-chips] button');
-  if (chip) { chip.parentNode.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === chip)); if (chip.parentNode.dataset.chips === 'dt') syncDispose(); return; }
+  if (chip) { chip.parentNode.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === chip)); return; }
   const t = e.target.closest('[data-tab]');
   if (t) { tab = t.dataset.tab; render(); $('main').scrollTop = 0; return; }
   const el = e.target.closest('[data-act]'); if (!el) return;
   const id = Number(el.dataset.id);
   switch (el.dataset.act) {
     case 'close': closeSheet(); break;
-    case 'settings': settingsSheet(); break;
-    case 'saveBiz': ['businessName', 'ownerName', 'registrationNo', 'managerName', 'address'].forEach((k) => (S.biz[k] = val('b_' + k))); save(); closeSheet(); toast('事業所情報を保存しました'); break;
     case 'newAnimal': newAnimalForm(); break;
-    case 'saveAnimal': saveAnimal(el); break;
+    case 'saveAnimal': saveAnimal(); break;
     case 'animal': animalSheet(id); break;
-    case 'dispose': animalSheet(id, 'dispose'); break;
     case 'health': animalSheet(id, 'health'); break;
-    case 'saveDispose': saveDispose(id); break;
-    case 'explain': expDraft = {}; explainSheet(id); break;
-    case 'editItem': explainSheet(id, Number(el.dataset.no)); break;
-    case 'saveItem': {
-      const no = Number(el.dataset.no), v = val('edraft'), a = byId(id);
-      if (PROFILE_FIELD[no]) { const p = profileFor(a); p[PROFILE_FIELD[no]] = v; audit('breed_profiles', p.id, 'update', null, { [PROFILE_FIELD[no]]: v }); }
-      if (ANIMAL_FIELD[no]) { a[ANIMAL_FIELD[no]] = v || null; audit('animals', id, 'update', null, { [ANIMAL_FIELD[no]]: v }); }
-      save(); explainSheet(id); break;
-    }
-    case 'clearSig': setupSig(); break;
-    case 'saveExplain': saveExplain(id); break;
-    case 'showExp': showExplanation(id); break;
     case 'chip': animalSheet(id, 'chip'); break;
+    case 'del': animalSheet(id, 'del'); break;
+    case 'saveHealth': {
+      const d = val('hdate'); if (!validDate(d)) return toast('受診日を入力してください');
+      S.health.push({ id: nid(), animal_id: id, check_date: d, vet_name: val('hvet') || null });
+      save(); render(); animalSheet(id, null, note('ok', ['健康診断を記録しました'])); break;
+    }
     case 'saveChip': {
       const a = byId(id), no = val('cno'), imp = val('cimp'), reg = val('creg'), errs = [];
       if (!/^\d{15}$/.test(no)) errs.push('マイクロチップ番号は15桁の数字です');
@@ -1020,53 +327,13 @@ document.addEventListener('click', (e) => {
       if (reg && validDate(imp) && reg < imp) errs.push('登録日が装着日より前になっています');
       if (S.animals.some((x) => x.id !== id && x.microchip_no === no)) errs.push('このマイクロチップ番号は、別の子に登録済みです');
       if (errs.length) { $('cerr').innerHTML = note('e', errs); return; }
-      const patch = { microchip_no: no, microchip_implanted_date: imp, microchip_registered_date: reg || null };
-      const before = Object.assign({}, a); Object.assign(a, patch); audit('animals', id, 'update', before, patch); save(); render();
-      animalSheet(id, null, note('ok', ['マイクロチップを記録しました'])); break;
+      a.microchip_no = no; a.microchip_implanted_date = imp; a.microchip_registered_date = reg || null;
+      save(); render(); animalSheet(id, null, note('ok', ['マイクロチップを記録しました'])); break;
     }
-    case 'saveHealth': {
-      const h = { id: nid(), animal_id: id, check_date: val('hdate'), vet_name: val('hvet') || null, fit_for_breeding: $('hbr').checked ? ($('hfit').checked ? 1 : 0) : null, doc_uri: null, note: val('hnote') || null };
-      if (!validDate(h.check_date)) return toast('受診日を入力してください');
-      S.health.push(h); audit('health_checks', h.id, 'insert', null, h); save(); render(); animalSheet(id, null, note('ok', ['健康診断を記録しました'])); break;
-    }
-    case 'retire': { const a = byId(id); const before = Object.assign({}, a); a.breeding_retired_date = today; audit('animals', id, 'update', before, { breeding_retired_date: today }); save(); render(); animalSheet(id, null, note('ok', ['繁殖を引退させました'])); break; }
-    case 'delete': {
-      const a = byId(id); const v = C.canDeleteRecord({ disposedDate: a.disposed_date, createdAt: a.created_at, today });
-      if (!v.ok) animalSheet(id, null, note('e', ['削除できません：' + v.reason]));
-      else confirmSheet('削除する', a.name + ' を誤登録として削除します。修正履歴は残ります。', 'doDelete', id);
-      break;
-    }
-    case 'doDelete': { const a = byId(id); S.animals = S.animals.filter((x) => x.id !== id); audit('animals', id, 'delete', a, null); save(); closeSheet(); render(); toast('削除しました'); break; }
-    case 'newMating': matingForm(); break;
-    case 'saveMating': saveMating(); break;
-    case 'birth': birthForm(id); break;
-    case 'saveBirth': saveBirth(id); break;
-    case 'litter': newAnimalForm({ damId: Number(el.dataset.dam), sireId: el.dataset.sire ? Number(el.dataset.sire) : null, birthDate: el.dataset.birth }); break;
-    case 'saveDaily': {
-      const d = val('dd'); if (!validDate(d)) return toast('日付を入力してください');
-      const rec = { check_date: d, cleaned: +$('d_cleaned').checked, disinfected: +$('d_disinfected').checked, maintenance: +$('d_maintenance').checked, patrolled: +$('d_patrolled').checked,
-        headcount: val('d_head') ? Number(val('d_head')) : null, abnormal_note: val('d_note') || '異常なし', checker_name: val('d_who') || null };
-      const ex = S.daily.find((x) => x.check_date === d);
-      if (ex) { const before = Object.assign({}, ex); Object.assign(ex, rec); audit('daily_checks', ex.id, 'update', before, rec); }
-      else { const r = Object.assign({ id: nid() }, rec); S.daily.push(r); audit('daily_checks', r.id, 'insert', null, rec); }
-      save(); render(); toast(d.slice(5) + ' の点検を記録しました'); break;
-    }
-    case 'pdf': pdfPreview(el.dataset.kind); break;
-    case 'copyHtml': navigator.clipboard.writeText(pdfPreview.last || '').then(() => toast('コピーしました'), () => toast('コピーできませんでした')); break;
-    case 'reset': S = seed(); save(); dailyDate = today; render(); toast('サンプルに戻しました'); break;
+    case 'doDelete': S.animals = S.animals.filter((x) => x.id !== id); S.health = S.health.filter((h) => h.animal_id !== id); save(); closeSheet(); render(); toast('取り消しました'); break;
+    case 'reset': S = seed(); save(); render(); toast('サンプルに戻しました'); break;
   }
 });
-document.addEventListener('change', (e) => {
-  if (e.target.id === 'nself') $('nsrc').hidden = e.target.checked;
-  if (e.target.id === 'dd') { dailyDate = e.target.value || today; render(); }
-  if (e.target.id === 'mdam' || e.target.id === 'mdate' || e.target.id === 'msire') syncMating();
-  if (e.target.id === 'nphoto' && e.target.files[0]) {
-    const f = e.target.files[0], img = new Image(), url = URL.createObjectURL(f);
-    img.onload = () => { const c = document.createElement('canvas'), k = Math.min(1, 480 / Math.max(img.width, img.height)); c.width = img.width * k; c.height = img.height * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); photo = c.toDataURL('image/jpeg', 0.7); URL.revokeObjectURL(url); toast('写真を添付しました'); };
-    img.src = url;
-  }
-});
-document.addEventListener('input', (e) => { if (e.target.id === 'mlabel') syncMating(); });
 $('sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet') closeSheet(); });
 render();
 }
