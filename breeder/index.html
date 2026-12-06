@@ -4,147 +4,199 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>すきま台帳 ブリーダー｜犬猫ブリーダーの帳簿・繁殖台帳・定期報告をスマホで</title>
-<meta name="description" content="犬猫ブリーダー向けの帳簿アプリ。スマホで1回入れれば、帳簿も繁殖台帳も定期報告の届出書もできあがる。立入検査では環境省の参考様式にそったPDFをそのまま見せられます。2027年1月発売予定・事前登録受付中。">
+<meta name="description" content="犬猫ブリーダー向けの帳簿アプリ。スマホで記録をつけるだけで、動物に関する帳簿・繁殖台帳・点検台帳・定期報告の届出書・お迎えの説明書ができあがります。法律で必要な機能は無料。記録はスマホの中だけに保存。2027年1月発売予定・事前登録受付中。">
+<link rel="canonical" href="https://sukima-daicho.com/breeder/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="すきま台帳 ブリーダー｜犬猫ブリーダーの帳簿アプリ">
+<meta property="og:description" content="帳簿・繁殖台帳・点検台帳・定期報告・お迎えの説明書をスマホで。法律で必要な機能は無料。2027年1月発売予定。">
+<meta property="og:url" content="https://sukima-daicho.com/breeder/">
+<meta property="og:image" content="https://sukima-daicho.com/breeder/img/photo-dog.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>
-.op{background:#fff3b0;color:#1E2422;padding:0 2px}
-select{appearance:auto}
-@media (max-width:760px){.stat{border-right:0 !important;padding-right:0 !important}}
-@media (max-width:600px){header nav a:not(:last-child){display:none}}
-body{margin:0;background:#F7F5F0}
+body{margin:0;background:#F7F5F0;font-family:'Noto Sans JP',sans-serif;color:#1E2422;line-height:1.7}
 a{color:#0F5E5A}a:hover{color:#0A4441}
-input,select,textarea{font:inherit}
+input,select,textarea{font:inherit}select{appearance:auto}
+img{max-width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;box-sizing:border-box;text-decoration:none;background:#0F5E5A;color:#fff;padding:12px 28px;border-radius:999px;font-weight:700;font-size:16px}
+.btn:hover{color:#fff;background:#0A4441}
+.btn2{display:inline-flex;align-items:center;min-height:48px;box-sizing:border-box;text-decoration:none;border:2px solid #0F5E5A;color:#0F5E5A;padding:10px 24px;border-radius:999px;font-weight:700;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.chips li{background:#fff;border:1px solid #D7E6E2;color:#0F5E5A;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding:48px 24px 72px}
+.heroimg{position:relative;margin:0 0 0 40px}
+.heroimg .ph{width:100%;aspect-ratio:1000/888;object-fit:cover;border-radius:28px;display:block}
+.heroimg .phone{position:absolute;left:-40px;bottom:-36px;width:42%;border-radius:22px;border:7px solid #1E2422;box-shadow:0 20px 40px rgba(30,36,34,.25);background:#fff}
+.car{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;scrollbar-width:thin}
+.slide{margin:0;scroll-snap-align:start;background:#fff;border:1px solid #E2DDD3;border-radius:20px;overflow:hidden}
+.slide img{display:block;width:100%;height:auto}
+.slide figcaption{padding:14px 18px 18px;font-size:14px;color:#3F4744}
+.slide figcaption b{display:block;font-size:16px;color:#1E2422;margin-bottom:2px}
+.carnav{display:flex;gap:8px;justify-content:flex-end;margin:0 0 12px}
+.carnav button{width:44px;height:44px;border-radius:50%;border:1px solid #C9C3B6;background:#fff;font-size:18px;cursor:pointer;color:#1E2422}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;color:#1E2422;border:1px solid #E2DDD3;border-radius:20px;padding:24px}
+.card .t{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:21px;margin:10px 0 4px}
+.card p{margin:0;color:#3F4744;font-size:15px}
+.icon{width:48px;height:48px;border-radius:14px;background:#E3EFEC;display:flex;align-items:center;justify-content:center}
+details.more{margin-top:16px}
+details.more>summary{cursor:pointer;font-weight:700;color:#0F5E5A;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"＋";font-weight:700}
+details.more[open]>summary::after{content:"－"}
+.band{position:relative;color:#fff;background:#1E2422 url(img/photo-baton.jpg) center/cover no-repeat}
+.band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,26,24,.82) 0%,rgba(20,26,24,.55) 55%,rgba(20,26,24,.1) 100%)}
+.band .wrap{position:relative;padding:96px 24px}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fi{background:#fff;border:1px solid #E2DDD3;border-radius:16px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.fi svg{flex:none;margin-top:2px}
+.fi b{display:block;font-size:16px}
+.fi span{display:block;font-size:13.5px;color:#3F4744;line-height:1.6}
+.plus{margin-top:14px;background:#FBEFD9;border-radius:16px;padding:16px 20px;font-size:15px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.split img{width:100%;border-radius:24px;display:block}
+.ticks{margin:0;padding:0;list-style:none}
+.ticks li{padding:8px 0 8px 30px;position:relative;font-size:16px;border-bottom:1px solid #ECE7DD}
+.ticks li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:3px solid #0F5E5A;border-bottom:3px solid #0F5E5A;transform:rotate(-45deg)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:0 0 20px}
+.stat{background:#fff;border-radius:20px;padding:24px;color:#1E2422}
+.stat .n{white-space:nowrap;font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:40px;line-height:1.15;color:#0F5E5A}
+.stat .l{font-size:14px;color:#5A635F}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fit a{display:block;background:#fff;border:1px solid #E2DDD3;border-radius:16px;padding:16px 18px;text-decoration:none;color:#1E2422}
+.fit a b{color:#0F5E5A}
+.fit a span{display:block;font-size:14px;color:#3F4744}
+section{scroll-margin-top:12px}
+@media (max-width:900px){.fgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){
+.hero{grid-template-columns:1fr;gap:56px;padding:24px 20px 56px}
+.heroimg{margin:0 0 0 24px}
+.heroimg .phone{left:-24px;bottom:-28px;width:40%;border-width:5px;border-radius:16px}
+.car{grid-auto-columns:80%}
+.carnav{display:none}
+.swipe{display:block !important}
+.three,.stats,.split,.fit{grid-template-columns:1fr}
+.split{gap:24px}
+.band .wrap{padding:72px 20px}
+.band::before{background:linear-gradient(180deg,rgba(20,26,24,.45) 0%,rgba(20,26,24,.85) 100%)}
+header nav a:not(.navcta){display:none}
+.navcta{white-space:nowrap}
+.brand-sub{display:none}
+.stat .n{font-size:30px}
+.three .card{padding:18px 20px;display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:center}
+.three .card .icon{width:44px;height:44px;grid-row:span 2}
+.three .card .t{margin:0;font-size:19px}
+.three .card p{grid-column:2}
+.band{background-position:70% center}
+.fi{padding:12px 14px}
+}
+@media (max-width:520px){.fgrid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "猫のブリーダーでも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。犬と猫をひとつのアプリで管理できます。猫は猫の基準（雌は6歳以下、7歳時点で出産10回未満と証明できれば7歳以下）で交配をチェックし、猫の品種39種、出産予定日の目安（約65日）、折れ耳・短足・血液型の組み合わせの注意に対応しています。"}}, {"@type": "Question", "name": "無料でどこまで使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "法律で必要な機能は、すべて無料です。飼養中の10頭までは、すべての機能を無料で使えます。帳簿・繁殖台帳・点検台帳のPDF、定期報告の届出書、お迎えの説明書と署名、期限のお知らせ、CSVの取り込みも無料です。Plus（月980円・年7,800円。年額なら最初の6か月は無料で、期間中に解約すれば料金はかかりません）では、頭数の制限がなくなり、成長アルバムのPDF、血統表と血縁チェック、体重グラフ、収支のまとめが使えます。"}}, {"@type": "Question", "name": "使うのをやめたいとき、記録はどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "帳簿はCSV（Excel用）で、帳簿・台帳・説明書はPDFで、いつでも書き出せます。バックアップもファイルで手元に保存できます。記録はお使いのスマホの中にあり、運営者のサーバーには置いていないので、やめたあとも書き出したファイルはそのまま使えます。"}}, {"@type": "Question", "name": "今までの紙やExcelの帳簿から移せますか？", "acceptedAnswer": {"@type": "Answer", "text": "Excelで保存したCSVを取り込めます。列の対応は画面で直せて、販売済みの子は帳簿にだけ入ります。ワクチン証明などの書類は、写真を撮れば発行日や期限を読み取って候補に出します。"}}, {"@type": "Question", "name": "引き渡した子も、無料の10頭に数えますか？", "acceptedAnswer": {"@type": "Answer", "text": "数えません。無料の10頭に数えるのは、今いる子（貸し出し中を含む）だけです。販売・譲渡した子やお別れした子は帳簿に残りますが、頭数には入りません。"}}, {"@type": "Question", "name": "子犬・子猫の成長の記録はできますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。体重・写真・メモを記録できます（無料）。きょうだいの体重を並べたグラフと、新しい家族へ渡す成長アルバムのPDFはPlusの機能です。"}}, {"@type": "Question", "name": "スタッフや家族と記録を共有できますか？", "acceptedAnswer": {"@type": "Answer", "text": "今は、記録をそれぞれの端末の中に保存するため、複数の端末での同時共有はできません。機種変更のときは、バックアップから記録を移せます。スタッフでの共有は、ご要望があれば今後の対応を検討します。"}}, {"@type": "Question", "name": "お客様の情報はどこに保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "お使いのスマホの中だけです。運営者のサーバーには送らないため、運営者が見ることはできません。iPhoneでは、ご自身のiCloud Driveへ週1回自動でバックアップします。"}}, {"@type": "Question", "name": "いつから使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "iPhone版は2027年1月下旬、Android版は2月に発売予定です。今はブラウザの体験版で、うちの子の登録と期限管理を試せます。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"すきま台帳 ブリーダー","description":"犬猫ブリーダー向けの帳簿・繁殖台帳アプリ。動物に関する帳簿、繁殖実施状況記録台帳、点検状況記録台帳、定期報告の届出書、販売時の説明書と署名をスマホで作成。法律で必要な機能は無料。記録は端末の中だけに保存。","applicationCategory":"BusinessApplication","operatingSystem":"iOS, Android","inLanguage":"ja","url":"https://sukima-daicho.com/breeder/","publisher":{"@type":"Organization","name":"Sukima Works"},"offers":[{"@type":"Offer","name":"無料（飼養中10頭まで）","price":"0","priceCurrency":"JPY"},{"@type":"Offer","name":"Plus 月額","price":"980","priceCurrency":"JPY"},{"@type":"Offer","name":"Plus 年額（最初の6か月無料）","price":"7800","priceCurrency":"JPY"}]}</script>
 </head>
 <body>
-<div style="font-family:'Noto Sans JP',sans-serif;color:#1E2422;background:#F7F5F0;line-height:1.7" data-canvas-width="1280" data-canvas-height="3900" data-document-role="page" data-label="01 動物取扱業の台帳アプリ LP">
 
-<header style="background:#F7F5F0">
-<div style="max-width:1120px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
-<div style="display:flex;align-items:center;gap:10px">
+<header>
+<div class="wrap" style="padding-top:14px;padding-bottom:14px;display:flex;gap:16px;align-items:center;justify-content:space-between">
+<a href="./" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#1E2422">
 <div style="width:36px;height:36px;border-radius:10px;background:#0F5E5A;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F7F5F0" stroke-width="2" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"></path><path d="M8 12h8M8 16h5"></path></svg></div>
-<div><div style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:20px;line-height:1.2">すきま台帳</div><div style="font-size:12px;color:#5A635F">ブリーダー ／ 動物取扱業の帳簿・台帳アプリ</div></div>
-</div>
-<nav style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;font-size:14px">
+<div><div style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:19px;line-height:1.2;white-space:nowrap">すきま台帳 ブリーダー</div><div class="brand-sub" style="font-size:12px;color:#5A635F">犬猫ブリーダーの帳簿・台帳アプリ</div></div>
+</a>
+<nav style="display:flex;gap:20px;align-items:center;font-size:14px">
 <a href="#features" style="text-decoration:none;color:#1E2422">できること</a>
 <a href="#list" style="text-decoration:none;color:#1E2422">機能一覧</a>
-<a href="#faq" style="text-decoration:none;color:#1E2422">よくある質問</a>
-<a href="#problem" style="text-decoration:none;color:#1E2422">課題</a>
-<a href="#time" style="text-decoration:none;color:#1E2422">短くなる時間</a>
-<a href="#safe" style="text-decoration:none;color:#1E2422">安心できる理由</a>
-<a href="#privacy" style="text-decoration:none;color:#1E2422">個人情報</a>
 <a href="#price" style="text-decoration:none;color:#1E2422">料金</a>
-<a href="#signup" style="text-decoration:none;background:#0F5E5A;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">事前登録する</a>
+<a href="#faq" style="text-decoration:none;color:#1E2422">よくある質問</a>
+<a href="#signup" class="btn navcta" style="font-size:14px;padding:8px 18px;min-height:44px">事前登録</a>
 </nav>
 </div>
 </header>
 
-<section style="max-width:1120px;margin:0 auto;padding:56px 24px 80px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
-<div style="flex:999 1 480px;min-width:0">
+<section class="wrap hero">
+<div>
 <div style="display:inline-block;background:#E3EFEC;color:#0F5E5A;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px">2027年1月 発売予定 ／ 犬猫ブリーダー向け</div>
-<h1 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(34px,5.4vw,58px);line-height:1.25;margin:20px 0 20px">帳簿づくりの時間を、<br><span style="color:#0F5E5A">半分に。</span></h1>
-<p style="font-size:18px;color:#3F4744;margin:0 0 28px;max-width:560px">スマホで1回入れれば、帳簿も繁殖台帳も定期報告もできあがる。立入検査では、環境省の参考様式にそったPDFをそのまま見せられます。</p>
-<p style="font-size:16px;font-weight:700;color:#0F5E5A;background:#E3EFEC;border-radius:14px;padding:12px 16px;margin:0 0 24px;max-width:560px">法律で必要な機能は、すべて無料。たくさん登録したい方のPlusも、年額なら最初の6か月は無料です。</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
-<a href="#signup" style="text-decoration:none;background:#0F5E5A;color:#fff;padding:16px 30px;border-radius:999px;font-weight:700;font-size:16px">発売のお知らせを受け取る</a>
-<a href="demo/" style="text-decoration:none;border:2px solid #0F5E5A;color:#0F5E5A;padding:14px 26px;border-radius:999px;font-weight:700;font-size:16px">体験版をさわる</a>
-<a href="#guide" style="font-weight:700;font-size:15px">無料の様式・書き方ガイド</a>
+<h1 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(34px,5.4vw,56px);line-height:1.25;margin:18px 0 16px">帳簿づくりの時間を、<br><span style="color:#0F5E5A">半分に。</span></h1>
+<p style="font-size:18px;color:#3F4744;margin:0 0 20px">犬猫ブリーダーの帳簿・繁殖台帳・定期報告を、スマホ1台で。</p>
+<ul class="chips"><li>法律で必要な機能は無料</li><li>アカウント登録なし</li><li>記録はスマホの中だけ</li></ul>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#signup" class="btn">発売のお知らせを受け取る</a>
+<a href="demo/" class="btn2">体験版をさわる</a>
 </div>
 </div>
-<div style="flex:1 1 300px;display:flex;justify-content:center">
-<img src="img/a1-animals.jpg" alt="うちの子の一覧の画面。子犬・子猫はお母さんごとにまとまり、生後56日まであと何日かと、マイクロチップの登録漏れが分かる" width="362" height="641" style="width:100%;max-width:300px;box-sizing:border-box;height:auto;border-radius:32px;border:10px solid #1E2422;display:block;box-shadow:0 24px 48px rgba(30,36,34,.18)">
+<div class="heroimg">
+<img class="ph" src="img/photo-dog.jpg" alt="ソファーから振り返るトイプードル" width="1000" height="888">
+<img class="phone" src="img/a1-animals.jpg" alt="アプリの「うちの子」の画面" width="362" height="641">
 </div>
 </section>
 
-<section id="easy" style="max-width:1120px;margin:0 auto;padding:8px 24px 80px">
-<div style="font-size:14px;font-weight:700;letter-spacing:.12em;color:#0F5E5A">まずは、試してみてください</div>
-<h2 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(26px,3.6vw,36px);line-height:1.4;margin:10px 0 8px">始めるのも、やめるのも、かんたんです。</h2>
-<p style="font-size:17px;color:#3F4744;margin:0 0 28px;max-width:680px">今の帳簿をそのまま持ってこられて、合わなければ記録を持って出ていけます。だから、まずは気軽に使ってみてください。</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
-<div style="background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:28px">
-<div style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:22px;margin:0 0 6px">始めやすい</div>
-<div style="color:#0F5E5A;font-weight:700;font-size:14px;margin-bottom:12px">今ある記録を、入れ直さずに</div>
-<ul style="margin:0;padding-left:1.2em;color:#3F4744;font-size:15px;line-height:1.8">
+<section id="features" style="background:#fff">
+<div class="wrap" style="padding-top:80px;padding-bottom:72px">
+<div style="font-size:14px;font-weight:700;letter-spacing:.12em;color:#0F5E5A">アプリでできること</div>
+<h2 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(26px,3.8vw,38px);line-height:1.35;margin:10px 0 14px">記録をつけるだけで、<br>台帳ができあがる。</h2>
+<p style="font-size:17px;color:#3F4744;margin:0 0 28px;max-width:640px">毎日の記録から、立入検査で見せる台帳、お迎えの日の説明書まで。画面は見本のデータです。</p>
+<div class="carnav"><button type="button" data-dir="-1" aria-label="前へ">←</button><button type="button" data-dir="1" aria-label="次へ">→</button></div>
+<p class="swipe" style="display:none;margin:0 0 8px;font-size:13px;color:#5A635F">横にスワイプして、ほかの画面も見られます →</p>
+<div class="car" id="car">
+<figure class="slide"><img src="img/tile-animals.jpg" alt="うちの子の一覧の画面：子犬・子猫はお母さんごとに。健康診断やマイクロチップの期限をお知らせ" width="720" height="1000" loading="lazy"><figcaption><b>うちの子の一覧</b><span>子犬・子猫はお母さんごとに。健康診断やマイクロチップの期限をお知らせ</span></figcaption></figure>
+<figure class="slide"><img src="img/tile-breeding.jpg" alt="交配と出産の画面：雌の年齢と出産回数を法律の基準で自動チェック。出産の記録から繁殖台帳に" width="720" height="1000" loading="lazy"><figcaption><b>交配と出産</b><span>雌の年齢と出産回数を法律の基準で自動チェック。出産の記録から繁殖台帳に</span></figcaption></figure>
+<figure class="slide"><img src="img/tile-teiki.jpg" alt="台帳と定期報告の画面：帳簿・繁殖台帳・点検台帳をPDFに。定期報告は頭数を自動で数えて届出書の形に" width="720" height="1000" loading="lazy"><figcaption><b>台帳と定期報告</b><span>帳簿・繁殖台帳・点検台帳をPDFに。定期報告は頭数を自動で数えて届出書の形に</span></figcaption></figure>
+<figure class="slide"><img src="img/tile-explain.jpg" alt="お迎えの説明書の画面：販売時の説明書（18項目）を自動で作り、その場で署名" width="720" height="1000" loading="lazy"><figcaption><b>お迎えの説明書</b><span>販売時の説明書（18項目）を自動で作り、その場で署名</span></figcaption></figure>
+<figure class="slide"><img src="img/tile-album.jpg" alt="成長アルバム（Plus）の画面：写真と体重の記録から、新しい家族へ渡すアルバムをPDFで" width="720" height="1000" loading="lazy"><figcaption><b>成長アルバム（Plus）</b><span>写真と体重の記録から、新しい家族へ渡すアルバムをPDFで</span></figcaption></figure>
+</div>
+</div>
+</section>
+
+<section id="easy" class="wrap" style="padding-top:80px;padding-bottom:80px">
+<div style="font-size:14px;font-weight:700;letter-spacing:.12em;color:#0F5E5A">まずは試してみてください</div>
+<h2 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(26px,3.8vw,38px);line-height:1.35;margin:10px 0 14px">始めるのも、やめるのも、かんたん。</h2>
+<div class="three" style="margin-top:24px">
+<div class="card"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="t">始めやすい</div><p>登録なしですぐ使える。今のExcel帳簿も取り込めます。</p></div>
+<div class="card"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4"/><path d="M5 18h14"/></svg></div><div class="t">やめやすい</div><p>記録はCSVとPDFで、いつでも書き出せます。</p></div>
+<div class="card" style="background:#E3EFEC;border-color:#E3EFEC"><div class="icon" style="background:#fff"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 12.5l2 2 4-5"/></svg></div><div class="t">無料で、ずっと</div><p>法律で必要な機能は無料。飼養中の10頭まで登録できます。</p></div>
+</div>
+<details class="more"><summary>くわしく見る</summary>
+<ul style="margin:12px 0 0;padding-left:1.2em;color:#3F4744;font-size:15px;line-height:1.9">
 <li>アカウントの登録はいりません。アプリを入れたら、すぐ使えます</li>
 <li>前の帳簿（Excel・CSV）を取り込めます。列の対応は画面で直せて、販売済みの子は帳簿にだけ入ります</li>
-<li>ワクチン証明などの書類は、写真を撮るだけ。発行日や期限を読み取って候補に出します（読み取りはスマホの中。確かめてから保存）</li>
+<li>ワクチン証明などの書類は、写真を撮るだけ。発行日や期限を読み取って候補に出します（読み取りはスマホの中）</li>
 <li>うちで生まれた子は、お母さんを選ぶだけで品種・生まれた日・親が入ります</li>
-</ul>
-</div>
-<div style="background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:28px">
-<div style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:22px;margin:0 0 6px">やめやすい</div>
-<div style="color:#0F5E5A;font-weight:700;font-size:14px;margin-bottom:12px">記録は、いつでもあなたのもの</div>
-<ul style="margin:0;padding-left:1.2em;color:#3F4744;font-size:15px;line-height:1.8">
-<li>帳簿はCSV（Excel用）でいつでも書き出せます</li>
-<li>帳簿・台帳・説明書はPDFで残せます。紙に戻すときも困りません</li>
-<li>バックアップをファイルで手元に保存できます。記録はあなたのスマホの中にあり、運営者のサーバーにはありません</li>
-<li>Plusはいつでも解約できます。年額の最初の6か月の間に解約すれば、料金はかかりません</li>
-</ul>
-</div>
-<div style="background:#E3EFEC;border-radius:20px;padding:28px">
-<div style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:22px;margin:0 0 6px">無料で、ずっと</div>
-<div style="color:#0F5E5A;font-weight:700;font-size:14px;margin-bottom:12px">試すだけで終わらない無料</div>
-<ul style="margin:0;padding-left:1.2em;color:#3F4744;font-size:15px;line-height:1.8">
-<li>法律で必要な機能は、すべて無料です</li>
+<li>帳簿はCSV（Excel用）、帳簿・台帳・説明書はPDFで、いつでも書き出せます。バックアップもファイルで手元に保存できます</li>
 <li>無料は飼養中の10頭まで。引き渡した子やお別れした子は数えないので、お迎えが進めばまた空きます</li>
-<li>10頭を超えて登録したいときのPlusも、年額なら最初の6か月は無料です</li>
-<li>今すぐなら、ブラウザの<a href="demo/" style="color:#0F5E5A;font-weight:700">体験版</a>で登録と期限管理を試せます</li>
+<li>10頭を超えるときのPlusも、年額なら最初の6か月は無料。期間中に解約すれば料金はかかりません</li>
 </ul>
-</div>
+</details>
+</section>
+
+<section class="band" aria-label="この子の一生のために">
+<div class="wrap">
+<div style="font-size:14px;font-weight:700;letter-spacing:.12em;color:#BFE0D9">この子の一生のために</div>
+<h2 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(26px,3.8vw,38px);line-height:1.35;margin:10px 0 14px;color:#fff">一頭一頭の記録は、<br>次の家族へのバトンです。</h2>
+<p style="font-size:17px;margin:0;max-width:520px;color:#E8EFEC">生まれた日、親、ワクチン、性格。書類の時間を短くして、そのぶんを目の前の子と向き合う時間に。</p>
 </div>
 </section>
 
-<section id="baton" style="background:#FFFFFF">
-<div style="max-width:1120px;margin:0 auto;padding:88px 24px">
-<div style="font-size:14px;font-weight:700;letter-spacing:.12em;color:#0F5E5A">この子の一生のために</div>
-<h2 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(28px,4vw,42px);line-height:1.35;margin:12px 0 20px">一頭一頭の記録は、<br>次の家族へのバトンです。</h2>
-<p style="font-size:17px;color:#3F4744;margin:0 0 36px;max-width:640px">生まれた日、親のこと、ワクチン、かかりやすい病気、性格。毎日つけている記録は、検査のためだけのものではありません。その子が新しい家族のもとで幸せに暮らすための、大切な情報です。すきま台帳は、書類づくりの時間を短くして、その時間を犬や猫と向き合う時間に戻します。</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px">
-<div style="background:#F7F5F0;border-radius:18px;padding:28px"><div style="font-weight:700;font-size:18px;margin:0 0 6px">生まれた日から、記録がつながる</div><p style="margin:0;color:#3F4744;font-size:15px">親、出産、健康診断、ワクチン、マイクロチップ。一頭ごとの歩みが、ひとつの記録にまとまります。</p></div>
-<div style="background:#F7F5F0;border-radius:18px;padding:28px"><div style="font-weight:700;font-size:18px;margin:0 0 6px">お迎えの日に、きちんと渡せる</div><p style="margin:0;color:#3F4744;font-size:15px">飼い方や病歴をまとめた説明書をその場で作り、新しい飼い主さんに署名をもらってPDFで渡せます。</p></div>
-<div style="background:#F7F5F0;border-radius:18px;padding:28px"><div style="font-weight:700;font-size:18px;margin:0 0 6px">書類の時間を、世話の時間へ</div><p style="margin:0;color:#3F4744;font-size:15px">同じことを何度も書き写す手間をなくして、そのぶんの時間を、目の前の子たちのために。</p></div>
-</div>
-</div>
-</section>
-
-<section id="features" style="max-width:1120px;margin:0 auto;padding:88px 24px">
-<div style="font-size:14px;font-weight:700;letter-spacing:.12em;color:#0F5E5A">アプリでできること</div>
-<h2 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(28px,4vw,42px);line-height:1.35;margin:12px 0 16px">毎日の記録から、<br>台帳までひとつのアプリで。</h2>
-<p style="font-size:17px;color:#3F4744;margin:0 0 36px;max-width:640px">犬舎・猫舎の毎日の記録をつけるだけで、法律で決まった台帳や、お迎えの日に渡す説明書ができあがります。画面は見本のデータで、開発中のものです。</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
-<figure style="margin:0;background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px">
-<img src="img/a1-animals.jpg" alt="うちの子の一覧の画面" width="362" height="641" loading="lazy" style="width:100%;max-width:260px;box-sizing:border-box;height:auto;margin:0 auto;border-radius:18px;border:6px solid #1E2422;display:block">
-<figcaption><div style="font-weight:700;font-size:17px;margin-bottom:4px">うちの子の一覧</div><div style="color:#3F4744;font-size:14px">子犬・子猫はお母さんごとにまとめて表示。生後56日まであと何日か、マイクロチップの登録漏れなど、やることがある子に「!」が付きます。</div></figcaption>
-</figure>
-<figure style="margin:0;background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px">
-<img src="img/a2-breeding.jpg" alt="繁殖の画面" width="362" height="641" loading="lazy" style="width:100%;max-width:260px;box-sizing:border-box;height:auto;margin:0 auto;border-radius:18px;border:6px solid #1E2422;display:block">
-<figcaption><div style="font-weight:700;font-size:17px;margin-bottom:4px">繁殖</div><div style="color:#3F4744;font-size:14px">出産が近い子、予定日待ち、過去の交配に分けて表示。「出産を記録」から、生まれた子をそのまま登録できます。</div></figcaption>
-</figure>
-<figure style="margin:0;background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px">
-<img src="img/a4-mating.jpg" alt="交配を記録する画面" width="540" height="956" loading="lazy" style="width:100%;max-width:260px;box-sizing:border-box;height:auto;margin:0 auto;border-radius:18px;border:6px solid #1E2422;display:block">
-<figcaption><div style="font-weight:700;font-size:17px;margin-bottom:4px">交配のチェック</div><div style="color:#3F4744;font-size:14px">雌の年齢と生涯の出産回数を、法律の基準で自動チェック。出産予定日の目安も出ます。</div></figcaption>
-</figure>
-<figure style="margin:0;background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px">
-<img src="img/a5-explain.jpg" alt="お迎えの説明書の画面" width="540" height="956" loading="lazy" style="width:100%;max-width:260px;box-sizing:border-box;height:auto;margin:0 auto;border-radius:18px;border:6px solid #1E2422;display:block">
-<figcaption><div style="font-weight:700;font-size:17px;margin-bottom:4px">お迎えの説明書</div><div style="color:#3F4744;font-size:14px">18項目を個体の記録と品種の見本から自動で作成。署名はスマホを横にして、大きく書いてもらえます。</div></figcaption>
-</figure>
-<figure style="margin:0;background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px">
-<img src="img/a3-teiki.jpg" alt="定期報告の画面" width="362" height="641" loading="lazy" style="width:100%;max-width:260px;box-sizing:border-box;height:auto;margin:0 auto;border-radius:18px;border:6px solid #1E2422;display:block">
-<figcaption><div style="font-weight:700;font-size:17px;margin-bottom:4px">定期報告</div><div style="color:#3F4744;font-size:14px">1年分の頭数を帳簿から自動で数え、届出書（様式第11の2）の形でPDFに。提出した日も記録できます。</div></figcaption>
-</figure>
-<figure style="margin:0;background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px">
-<img src="img/a6-album.jpg" alt="成長アルバムの画面" width="540" height="956" loading="lazy" style="width:100%;max-width:260px;box-sizing:border-box;height:auto;margin:0 auto;border-radius:18px;border:6px solid #1E2422;display:block">
-<figcaption><div style="font-weight:700;font-size:17px;margin-bottom:4px">成長アルバム（Plus）</div><div style="color:#3F4744;font-size:14px">写真と体重の記録から、新しい家族に渡すアルバムをPDFで。</div></figcaption>
-</figure>
-</div>
-<div id="list" style="margin-top:56px">
+<section id="list" class="wrap" style="padding-top:80px;padding-bottom:72px">
 <div style="font-size:14px;font-weight:700;letter-spacing:.12em;color:#0F5E5A">機能一覧</div>
-<h3 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(24px,3.4vw,32px);line-height:1.4;margin:10px 0 24px">犬も猫も。記録から、期限と台帳まで。</h3>
+<h2 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(26px,3.8vw,38px);line-height:1.35;margin:10px 0 14px">犬も猫も。記録から、期限と台帳まで。</h2>
+<div class="fgrid" style="margin-top:24px">
+<div class="fi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="9" r="1.8"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="17" cy="9" r="1.8"/><path d="M12 12c-3 0-5.5 3-5.5 5.2 0 1.6 1.4 2.3 2.8 2.3 1.2 0 1.7-.6 2.7-.6s1.5.6 2.7.6c1.4 0 2.8-.7 2.8-2.3C17.5 15 15 12 12 12z"/></svg><div><b>うちの子の登録</b><span>犬56種・猫39種。前の帳簿（CSV）も取り込める</span></div></div>
+<div class="fi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><div><b>期限のお知らせ</b><span>健康診断・マイクロチップ・ワクチンを通知</span></div></div>
+<div class="fi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/></svg><div><b>毎日の点検</b><span>異常がなければ「いつもどおり」を押すだけ</span></div></div>
+<div class="fi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><div><b>交配・出産</b><span>年齢と出産回数を法律の基準でチェック</span></div></div>
+<div class="fi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg><div><b>お迎えの説明書</b><span>18項目を自動で作成。その場で署名</span></div></div>
+<div class="fi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg><div><b>台帳のPDF</b><span>帳簿・繁殖台帳・点検台帳・立入検査セット</span></div></div>
+<div class="fi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg><div><b>定期報告</b><span>頭数を自動で数えて、届出書の形でPDFに</span></div></div>
+<div class="fi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></svg><div><b>バックアップ</b><span>iCloud Driveへ週1回、自動で保存</span></div></div>
+</div>
+<div class="plus"><b>Plus（月980円・年7,800円、年額は最初の6か月無料）</b>：頭数の制限なし／成長アルバムのPDF／血統表と血縁チェック／体重グラフ／収支のまとめ</div>
+<details class="more"><summary>すべての機能を見る</summary>
+<div style="margin-top:12px">
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px">
-<div style="background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:28px">
-<h3 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:20px;margin:0 0 12px">うちの子の登録と期限管理</h3>
+<div style="background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:20px">
+<h3 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:17px;margin:0 0 8px">うちの子の登録と期限管理</h3>
 <ul style="margin:0;padding-left:1.2em;color:#3F4744;font-size:15px;line-height:1.8">
 <li>登録の入口は3つ：うちで生まれた子／他から迎えた子／前の帳簿（CSV）から取り込む</li>
 <li>一頭ごとの記録：犬・猫の区別、品種、生年月日、マイクロチップ番号、親、繁殖者、仕入先、写真、首輪の色</li>
@@ -157,8 +209,8 @@ input,select,textarea{font:inherit}
 <li>すべての登録・変更・削除の修正履歴</li>
 </ul>
 </div>
-<div style="background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:28px">
-<h3 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:20px;margin:0 0 12px">交配・お迎え・毎日の記録</h3>
+<div style="background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:20px">
+<h3 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:17px;margin:0 0 8px">交配・お迎え・毎日の記録</h3>
 <ul style="margin:0;padding-left:1.2em;color:#3F4744;font-size:15px;line-height:1.8">
 <li>交配の記録：雌の年齢と出産回数を法律の基準で自動チェック。出産予定日の目安も表示（犬は約63日、猫は約65日）</li>
 <li>交配の組み合わせチェック：生まれる子の健康のための注意（猫の折れ耳同士・短足同士・血液型、犬のマール同士）</li>
@@ -175,8 +227,8 @@ input,select,textarea{font:inherit}
 <li>定期報告：帳簿から頭数を自動で数え、届出書（様式第11の2）の形でPDFに。提出した日も記録できる</li>
 </ul>
 </div>
-<div style="background:#FBEFD9;border-radius:20px;padding:28px">
-<h3 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:20px;margin:0 0 12px">猫のブリーダーのために</h3>
+<div style="background:#FBEFD9;border-radius:20px;padding:20px">
+<h3 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:17px;margin:0 0 8px">猫のブリーダーのために</h3>
 <ul style="margin:0;padding-left:1.2em;color:#3F4744;font-size:15px;line-height:1.8">
 <li>犬と猫を、ひとつのアプリで。登録のはじめに犬か猫を選ぶだけ</li>
 <li>猫の基準で交配をチェック：雌は6歳以下（7歳になった時点で出産10回未満と証明できれば7歳以下）</li>
@@ -187,8 +239,8 @@ input,select,textarea{font:inherit}
 <li>Plusでは、きょうだいの体重を並べたグラフで育ち具合を比べられる</li>
 </ul>
 </div>
-<div style="background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:28px">
-<h3 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:20px;margin:0 0 12px">安心して使える</h3>
+<div style="background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:20px">
+<h3 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:17px;margin:0 0 8px">安心して使える</h3>
 <ul style="margin:0;padding-left:1.2em;color:#3F4744;font-size:15px;line-height:1.8">
 <li>お客様の情報は、スマホの中だけに保存（運営者は見られません）</li>
 <li>ネットがつながらない犬舎・猫舎でも使える</li>
@@ -199,124 +251,58 @@ input,select,textarea{font:inherit}
 </ul>
 </div>
 </div>
-<div style="margin-top:24px">
-<div style="font-weight:700;font-size:16px;margin-bottom:10px">アプリから出せる書類</div>
-<span style="display:inline-block;background:#E3EFEC;color:#0F5E5A;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin:0 8px 8px 0">動物に関する帳簿</span><span style="display:inline-block;background:#E3EFEC;color:#0F5E5A;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin:0 8px 8px 0">繁殖実施状況記録台帳</span><span style="display:inline-block;background:#E3EFEC;color:#0F5E5A;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin:0 8px 8px 0">点検状況記録台帳</span><span style="display:inline-block;background:#E3EFEC;color:#0F5E5A;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin:0 8px 8px 0">定期報告の届出書（様式第11の2）</span><span style="display:inline-block;background:#E3EFEC;color:#0F5E5A;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin:0 8px 8px 0">販売時の説明書（署名つき）</span><span style="display:inline-block;background:#E3EFEC;color:#0F5E5A;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin:0 8px 8px 0">帳簿のCSV</span>
-<p style="margin:6px 0 0;color:#5A635F;font-size:14px">詳しい中身や見本は、アプリでご確認ください。</p>
 </div>
-</div>
-<div style="margin-top:36px;background:#0F5E5A;color:#fff;border-radius:20px;padding:28px 32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
-<div style="flex:1 1 360px"><div style="font-weight:700;font-size:20px">詳しくは、無料で使えるアプリで</div><div style="color:#CFE5DF;font-size:14px">必要な機能はすべて無料。10頭を超えるときのPlusも、年額なら最初の6か月は無料です。ブラウザの体験版では、うちの子の登録と期限管理だけ試せます。登録は不要で、入力した内容はお使いのブラウザの中だけに保存されます。</div></div>
-<div style="display:flex;flex-wrap:wrap;gap:12px">
-<!-- STORE_LINK: 予約注文が始まったら、この下の行を「無料でダウンロード」にしてApp StoreのURLへ -->
-<a href="#signup" style="text-decoration:none;background:#fff;color:#0F5E5A;padding:14px 26px;border-radius:999px;font-weight:700">発売・予約開始のお知らせを受け取る</a>
-<a href="demo/" style="text-decoration:none;border:2px solid #fff;color:#fff;padding:12px 24px;border-radius:999px;font-weight:700">体験版をさわる →</a>
-</div>
-</div>
+<p style="margin:16px 0 0;font-size:14px;color:#3F4744">アプリから出せる書類：動物に関する帳簿／繁殖実施状況記録台帳／点検状況記録台帳／定期報告の届出書（様式第11の2）／立入検査セット／販売時の説明書</p>
+</details>
 </section>
 
-<section id="problem" style="background:#1E2422;color:#fff">
-<div style="max-width:1120px;margin:0 auto;padding:88px 24px">
-<div style="font-size:14px;font-weight:700;letter-spacing:.12em;color:#8FC7BC">01 ／ 解決する課題</div>
-<h2 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(28px,4vw,42px);line-height:1.35;margin:12px 0 40px">立入検査で一番多い指摘は、<br>「帳簿の不備」です。</h2>
-<div style="display:flex;flex-wrap:wrap;gap:40px;align-items:stretch">
-<div class="stat" style="flex:1 1 300px;border-right:1px solid #3A4441;padding-right:40px">
-<div style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(72px,10vw,120px);line-height:1;color:#F2B866">約5割</div>
-<p style="margin:16px 0 0;color:#C9CFCC;font-size:16px">立入検査を受けたブリーダーのうち、法令違反があった割合。最も多かったのは帳簿の不備でした。</p>
-<p style="margin:8px 0 0;color:#8C9592;font-size:12px">出典：環境省 中央環境審議会資料（令和5年11月調査）</p>
-</div>
-<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:16px">
-<div style="background:#2A3330;border-radius:14px;padding:20px 24px"><div style="font-weight:700;font-size:17px">紙とExcelがばらばら</div><div style="color:#C9CFCC;font-size:15px">同じ個体の情報を、帳簿・繁殖台帳・点検記録に何度も書き写している。</div></div>
-<div style="background:#2A3330;border-radius:14px;padding:20px 24px"><div style="font-weight:700;font-size:17px">毎年4〜5月の定期報告が重い</div><div style="color:#C9CFCC;font-size:15px">1年分の記録を数え直して、報告書にまとめ直している。</div></div>
-<div style="background:#2A3330;border-radius:14px;padding:20px 24px"><div style="font-weight:700;font-size:17px">書き漏れに気づけない</div><div style="color:#C9CFCC;font-size:15px">検査の日まで、足りない項目があるかどうか分からない。</div></div>
-</div>
-</div>
-</div>
-</section>
-
-<section id="time" style="max-width:1120px;margin:0 auto;padding:88px 24px">
-<div style="font-size:14px;font-weight:700;letter-spacing:.12em;color:#0F5E5A">02 ／ 短くなる時間</div>
-<h2 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(28px,4vw,42px);line-height:1.35;margin:12px 0 40px">書き写しをやめるだけで、<br>月2.5時間が戻ってきます。</h2>
-<div style="background:#fff;border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:28px;box-shadow:0 2px 0 #E2DDD3">
+<section id="cat" style="background:#FBEFD9">
+<div class="wrap split" style="padding-top:72px;padding-bottom:72px">
+<img src="img/photo-cats.jpg" alt="並んで座る2匹の子猫" width="1000" height="642" loading="lazy">
 <div>
-<div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px"><span>今（紙・Excel）</span><span>月 約5時間</span></div>
-<div style="height:28px;background:#D8D2C6;border-radius:8px;width:100%"></div>
-</div>
-<div>
-<div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px;color:#0F5E5A"><span>すきま台帳 ブリーダー</span><span>月 約2.5時間</span></div>
-<div style="height:28px;background:#0F5E5A;border-radius:8px;width:50%"></div>
-</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;border-top:1px solid #E2DDD3;padding-top:28px">
-<div><div style="font-size:14px;color:#5A635F">1年で戻る時間</div><div style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:48px;line-height:1.1;color:#0F5E5A">30時間</div></div>
-<div><div style="font-size:14px;color:#5A635F">時給1,500円で換算すると</div><div style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:48px;line-height:1.1">月3,750円分</div></div>
-<div><div style="font-size:14px;color:#5A635F">アプリの料金</div><div style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:48px;line-height:1.1">月980円</div></div>
+<div style="font-size:14px;font-weight:700;letter-spacing:.12em;color:#0F5E5A">猫のブリーダーなら</div>
+<h2 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(26px,3.8vw,38px);line-height:1.35;margin:10px 0 14px">猫の決まりで、<br>ちゃんと確かめられる。</h2>
+<ul class="ticks">
+<li>犬と猫を、ひとつのアプリで</li>
+<li>交配は猫の基準で自動チェック（雌は6歳以下など）</li>
+<li>折れ耳同士・短足同士・血液型の組み合わせに注意</li>
+<li>生後56日を過ぎるまで、販売の記録を止める</li>
+</ul>
+<p style="margin:16px 0 0"><a href="56nichi.html" style="font-weight:700">生後56日のお迎えルールを読む →</a></p>
 </div>
 </div>
-<p style="font-size:12px;color:#5A635F;margin:12px 0 0">※帳簿・繁殖台帳・点検台帳・定期報告の作成に月5時間かかる事業所での試算です。実際の時間は事業所によって異なります。</p>
 </section>
 
 <section id="safe" style="background:#0F5E5A;color:#fff">
-<div style="max-width:1120px;margin:0 auto;padding:88px 24px">
-<div style="font-size:14px;font-weight:700;letter-spacing:.12em;color:#BFE0D9">03 ／ これで安心できる</div>
-<h2 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(28px,4vw,42px);line-height:1.35;margin:12px 0 40px">検査の日に、<br>慌てなくてよくなります。</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px">
-
-<div style="background:#fff;color:#1E2422;border-radius:18px;padding:28px">
-<div style="width:44px;height:44px;border-radius:12px;background:#E3EFEC;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F5E5A" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></div>
-<div style="font-weight:700;font-size:18px;margin:14px 0 6px">そのまま見せられる</div>
-<p style="margin:0;color:#3F4744;font-size:15px">環境省の参考様式にそった台帳PDFを、検査の場でスマホから出せます。</p>
+<div class="wrap" style="padding-top:80px;padding-bottom:80px">
+<div style="font-size:14px;font-weight:700;letter-spacing:.12em;color:#BFE0D9">立入検査で一番多い指摘は「帳簿の不備」</div>
+<h2 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(26px,3.8vw,38px);line-height:1.35;margin:10px 0 14px;color:#fff">検査の日に、慌てない。</h2>
+<div class="stats" style="margin-top:24px">
+<div class="stat"><div class="l">帳簿づくりの時間</div><div class="n">月5時間→2.5時間</div></div>
+<div class="stat"><div class="l">1年で戻る時間</div><div class="n">約30時間</div></div>
+<div class="stat"><div class="l">必要な機能の料金</div><div class="n">0円</div></div>
 </div>
-
-<div style="background:#fff;color:#1E2422;border-radius:18px;padding:28px">
-<div style="width:44px;height:44px;border-radius:12px;background:#E3EFEC;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F5E5A" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></div>
-<div style="font-weight:700;font-size:18px;margin:14px 0 6px">記入漏れを減らせる</div>
-<p style="margin:0;color:#3F4744;font-size:15px">必要な項目を順に入れる形なので、抜けている項目に入力の時点で気づけます。</p>
+<div class="three">
+<div class="card" style="border:0"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg></div><div class="t">そのまま見せられる</div><p>環境省の参考様式にそった台帳PDFを、スマホから。</p></div>
+<div class="card" style="border:0"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="t">漏れに気づける</div><p>検査前チェックで、記入漏れ・期限切れ・点検の抜けを一覧に。</p></div>
+<div class="card" style="border:0"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F5E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="t">情報は手元だけ</div><p>お客様の情報はスマホの中だけ。サーバーに送りません。</p></div>
 </div>
-
-<div style="background:#fff;color:#1E2422;border-radius:18px;padding:28px">
-<div style="width:44px;height:44px;border-radius:12px;background:#E3EFEC;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F5E5A" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></div>
-<div style="font-weight:700;font-size:18px;margin:14px 0 6px">定期報告の数字が出る</div>
-<p style="margin:0;color:#3F4744;font-size:15px">1年分の記録から報告に必要な数を自動で数え、届出書の形でPDFにします。</p>
-</div>
-
-<div style="background:#fff;color:#1E2422;border-radius:18px;padding:28px">
-<div style="width:44px;height:44px;border-radius:12px;background:#E3EFEC;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F5E5A" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></div>
-<div style="font-weight:700;font-size:18px;margin:14px 0 6px">情報は手元に、困ったらLINEで</div>
-<p style="margin:0;color:#3F4744;font-size:15px">お客様の個人情報をサーバーに預けません。使い方はLINEで、画面の写真を送ってもらいながらご案内します。</p>
-</div>
-
-</div>
+<p style="font-size:12px;color:#CFE5DF;margin:14px 0 0">※時間は、帳簿・繁殖台帳・点検台帳・定期報告の作成に月5時間かかる事業所での試算です。</p>
 </div>
 </section>
 
-<section id="privacy" style="max-width:1120px;margin:0 auto;padding:88px 24px 0">
-<div style="background:#fff;border:1px solid #E2DDD3;border-radius:24px;padding:40px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
-<div style="flex:none;width:64px;height:64px;border-radius:18px;background:#E3EFEC;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0F5E5A" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></div>
-<div style="flex:1 1 420px;min-width:0">
-<div style="font-size:14px;font-weight:700;letter-spacing:.12em;color:#0F5E5A">安心して記録できる</div>
-<h2 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(26px,3.6vw,36px);line-height:1.35;margin:10px 0 14px;word-break:keep-all">お客様の情報は、<br>あなたの<wbr>スマホの<wbr>中だけに。</h2>
-<p style="margin:0 0 20px;color:#3F4744;font-size:16px">新しい飼い主さんの名前・住所・署名や、一頭ごとの記録は、すべてお使いのスマホの中に保存されます。すきま台帳はデータを預かるサーバーを持たないため、運営者がデータを見たり集めたりすることはなく、サーバーからまとめて情報が流出することもありません。</p>
-<ul style="margin:0;padding-left:1.2em;color:#3F4744;font-size:15px">
-<li>スマホのロック（顔認証・パスコード）で、そのまま守られます</li>
-<li>ネットがつながらない犬舎や猫舎でも使えます</li>
-<li>バックアップは、iCloud Drive・Googleドライブなど、ご自身が選んだ場所に保存します</li>
-</ul>
-<p style="margin:16px 0 0;font-size:12px;color:#5A635F">※スマホの故障や紛失に備えて、ときどきバックアップを保存してください。アプリが30日ごとにお知らせします。</p>
-</div>
-</div>
-</section>
-
-<section id="fit" style="max-width:1120px;margin:0 auto;padding:88px 24px 0">
+<section id="fit" class="wrap" style="padding-top:80px">
 <div style="font-size:14px;font-weight:700;letter-spacing:.12em;color:#0F5E5A">こんな方に</div>
-<h2 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(26px,3.6vw,34px);line-height:1.4;margin:10px 0 24px">すきま台帳 ブリーダーが向いている方</h2>
-<ul style="margin:0;padding-left:1.2em;color:#3F4744;font-size:16px;line-height:1.9">
-<li><b>猫のブリーダーなら</b>：猫の交配基準、生後56日、折れ耳・短足・血液型の組み合わせまで、猫の決まりで確かめられます。→ <a href="56nichi.html" style="color:#0F5E5A">生後56日のお迎えルール</a></li>
-<li><b>立入検査が不安なら</b>：帳簿・繁殖台帳・点検台帳をPDFで出せて、記入漏れや点検の抜けを検査前チェックで確かめられます。→ <a href="hanshoku-daicho.html" style="color:#0F5E5A">繁殖台帳の書き方</a></li>
-<li><b>一人や家族でやっているなら</b>：毎日の点検はワンタップ。期限はスマホが知らせます。10頭までは無料です。</li>
-<li><b>紙やExcelから移るなら</b>：前の帳簿をCSVで取り込めます。販売済みの子は帳簿にだけ入ります。</li>
-<li><b>お客様の情報を外に出したくないなら</b>：記録はスマホの中だけに保存し、サーバーには送りません。</li>
-</ul>
-<p style="margin:16px 0 0;color:#5A635F;font-size:14px">向いていない方：複数のスタッフで同じ記録を同時に見たい、パソコンで入力したい場合は、クラウド型のサービスのほうが合います（このアプリは記録を端末ごとに保存します）。スタッフでの共有は、ご要望が多ければ今後の対応を検討します。<a href="#signup" style="color:#0F5E5A">事前登録のフォーム</a>やLINEで、ぜひお聞かせください。</p>
+<h2 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(26px,3.8vw,38px);line-height:1.35;margin:10px 0 14px">すきま台帳 ブリーダーが向いている方</h2>
+<div class="fit" style="margin-top:20px">
+<a href="hanshoku-daicho.html"><b>立入検査が不安なら</b><span>台帳をPDFで出せて、検査前チェックで漏れを確かめられます。</span></a>
+<a href="56nichi.html"><b>猫のブリーダーなら</b><span>猫の交配基準・生後56日・組み合わせの注意に対応しています。</span></a>
+<a href="teiki-houkoku.html"><b>定期報告がたいへんなら</b><span>1年分の頭数を自動で数え、届出書の形にします。</span></a>
+<a href="#easy"><b>紙やExcelから移るなら</b><span>前の帳簿をCSVで取り込めます。</span></a>
+<a href="#safe"><b>一人や家族でやっているなら</b><span>点検はボタン1つ。期限はスマホが知らせます。</span></a>
+<a href="#faq"><b>お客様の情報を外に出したくないなら</b><span>記録はスマホの中だけに保存します。</span></a>
+</div>
+<p style="margin:14px 0 0;color:#5A635F;font-size:14px">複数のスタッフで同じ記録を同時に見たい方には、今はクラウド型のサービスのほうが合います。スタッフでの共有は、ご要望が多ければ今後の対応を検討します。</p>
 </section>
 
 <section id="faq" style="max-width:1120px;margin:0 auto;padding:72px 24px 0">
@@ -333,14 +319,15 @@ input,select,textarea{font:inherit}
 
 </section>
 
-<section id="price" style="max-width:1120px;margin:0 auto;padding:88px 24px 48px">
-<h2 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:34px;margin:0 0 8px">料金（予定）</h2>
-<p style="font-size:18px;font-weight:700;color:#1E2422;margin:0 0 8px">必要な機能は、すべて無料。10頭を超えて登録したい方も、年額のPlusなら最初の6か月は無料で使えます。</p>
-<p style="color:#5A635F;margin:0 0 32px">税込。アプリ内で支払えます（iPhone版は2027年1月、Android版は2月に公開予定）。年額プランは<b>最初の6か月間無料</b>。期間中に解約すれば料金はかかりません。</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
-<div style="background:#fff;border:1px solid #E2DDD3;border-radius:20px;padding:32px"><div style="font-weight:700">無料</div><div style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:44px;margin:8px 0">0円</div><p style="margin:0;color:#3F4744"><b>法律で必要な機能は、すべてここに入っています。</b>飼養中の10頭まで登録できます。台帳のPDF・お迎えの説明書・毎日の点検・定期報告の届出書は、すべて使えます。</p></div>
-<div style="background:#fff;border:3px solid #0F5E5A;border-radius:20px;padding:32px"><div style="font-weight:700;color:#0F5E5A">Plus（年額は6か月無料）</div><div style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:44px;margin:8px 0">月980円</div><p style="margin:0 0 4px;color:#3F4744">または年7,800円（月額より約3割お得）</p><p style="margin:0;color:#3F4744">頭数の制限なし。新しい家族へ渡す成長アルバムのPDF、血統表と血縁のチェック、きょうだいの体重グラフ、確定申告用の収支のまとめ（会計ソフトへの受け渡し）。</p></div>
+
+<section id="price" class="wrap" style="padding-top:80px;padding-bottom:48px">
+<div style="font-size:14px;font-weight:700;letter-spacing:.12em;color:#0F5E5A">料金（予定）</div>
+<h2 style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(26px,3.8vw,38px);line-height:1.35;margin:10px 0 14px">必要な機能は、すべて無料。</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin-top:20px">
+<div class="card" style="padding:28px"><div style="font-weight:700">無料</div><div style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:44px;margin:4px 0">0円</div><p>飼養中の10頭まで。台帳のPDF・説明書・毎日の点検・定期報告の届出書まで、法律で必要な機能はすべて使えます。</p></div>
+<div class="card" style="padding:28px;border:3px solid #0F5E5A"><div style="font-weight:700;color:#0F5E5A">Plus（年額は最初の6か月無料）</div><div style="font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:44px;margin:4px 0">月980円</div><p>または年7,800円。頭数の制限なし、成長アルバム、血統表と血縁チェック、体重グラフ、収支のまとめ。</p></div>
 </div>
+<p style="color:#5A635F;font-size:13px;margin:12px 0 0">税込。アプリ内で支払えます（iPhone版は2027年1月、Android版は2月に公開予定）。年額の無料期間中に解約すれば、料金はかかりません。</p>
 </section>
 
 <section id="guide" style="max-width:1120px;margin:0 auto;padding:0 24px 88px">
@@ -384,8 +371,6 @@ input,select,textarea{font:inherit}
 </div>
 </footer>
 
-</div>
-
 <script>
 // 事前登録フォーム：Googleフォームを作ったら、送信先と各質問の entry 番号をここに入れる
 var SIGNUP = {
@@ -405,6 +390,9 @@ document.getElementById('signupForm').addEventListener('submit', function (e) {
     .catch(function () { msg.textContent = '送信できませんでした。時間をおいてもう一度お試しください。'; })
     .finally(function () { document.getElementById('signupBtn').disabled = false; });
 });
+</script>
+<script>
+document.querySelectorAll('.carnav button').forEach(function(b){b.addEventListener('click',function(){var c=document.getElementById('car');c.scrollBy({left:c.clientWidth/3*Number(b.dataset.dir),behavior:'smooth'});});});
 </script>
 </body>
 </html>
