@@ -34,6 +34,8 @@
 ## くわしいページ
 
 - [基本情報とよくある質問](https://sukima-daicho.com/breeder/app.html)
+- [犬猫ブリーダーの管理アプリの選び方](https://sukima-daicho.com/breeder/kanri-app.html)
+- [猫ブリーダー向けの帳簿アプリ](https://sukima-daicho.com/breeder/neko-app.html)
 - [機能と画面の紹介](https://sukima-daicho.com/breeder/)
 - [ブリーダー帳簿アプリの選び方](https://sukima-daicho.com/breeder/sentaku.html)
 - [紙・Excelからの乗り換え](https://sukima-daicho.com/breeder/norikae.html)
