@@ -1,0 +1,48 @@
+# すきま台帳 犬猫ブリーダー
+
+> すきま台帳 犬猫ブリーダーは、犬・猫の第一種動物取扱業者（ブリーダー）向けに、動物愛護管理法で必要な帳簿・販売時の説明書・定期報告の届出書をスマホで作れるiPhoneアプリです。10頭までは無料です。
+
+## 基本情報
+
+- アプリの名前：すきま台帳 犬猫ブリーダー
+- 使う人：犬・猫のブリーダー（第一種動物取扱業者）。一人や家族で営む、小さめの犬舎・猫舎が中心です
+- 使える端末：iPhone・iPad（iOS 16.4以降）。Android版は2027年2月に公開予定です
+- 公開日：2026年12月23日（iPhone・iPad版）
+- 手に入れる場所：https://apps.apple.com/jp/app/id6840496812
+- 無料の範囲：今いる子10頭まで、期限なし。法律で必要な帳簿と書類はすべて作れます。販売・譲渡した子や、お別れした子は数えません
+- 有料プラン：すきま台帳 Plus：月980円、または年7,800円（税込）。年額プランは最初の6か月無料です
+- 記録の保存場所：お使いの端末の中。お客様と動物の情報は、サーバーに預けません。ログインも不要です
+- 運営：Sukima Works
+
+## 作れる書類
+
+- 動物に関する帳簿（無料）：1頭ごとの帳簿。PDFとCSV（Excel用）
+- 繁殖実施状況記録台帳（無料）：交配と出産の記録から作成。PDF
+- 点検状況記録台帳（無料）：毎日の点検から、月ごとに作成。PDF
+- 定期報告の届出書（無料）：様式第11の2の項目どおり。犬・猫の頭数を帳簿から集計。PDF
+- 販売時の説明書（無料）：18項目。お客様の手書きサインと一緒に残せる。PDF
+- 立入検査セット（無料）：帳簿・繁殖台帳・点検台帳・前の年度の定期報告の集計を1つのPDFに
+- 成長アルバム・血統表（3代）・収支のまとめ（Plus）：PDF（収支はCSVも）
+
+## できないこと
+
+- 複数の端末での同期、スタッフとの同時共有
+- 犬猫以外の動物の記録
+- パソコンでの入力
+- 定期報告の提出（届出書のPDFを作るところまで）
+
+## くわしいページ
+
+- [基本情報とよくある質問](https://sukima-daicho.com/breeder/app.html)
+- [機能と画面の紹介](https://sukima-daicho.com/breeder/)
+- [ブリーダー帳簿アプリの選び方](https://sukima-daicho.com/breeder/sentaku.html)
+- [紙・Excelからの乗り換え](https://sukima-daicho.com/breeder/norikae.html)
+- [動物に関する帳簿の13項目](https://sukima-daicho.com/breeder/choubo-13.html)
+- [繁殖台帳の書き方](https://sukima-daicho.com/breeder/hanshoku-daicho.html)
+- [点検状況記録台帳の書き方](https://sukima-daicho.com/breeder/tenken-daicho.html)
+- [定期報告の頭数の数え方](https://sukima-daicho.com/breeder/teiki-houkoku.html)
+- [販売時説明書の18項目](https://sukima-daicho.com/breeder/setsumei-18.html)
+- [確認のサインの残し方](https://sukima-daicho.com/breeder/shomei.html)
+- [猫ブリーダーの決まりごと](https://sukima-daicho.com/breeder/neko-breeder.html)
+- [マイクロチップ登録の期限](https://sukima-daicho.com/breeder/microchip.html)
+- [生後56日のお迎えルール](https://sukima-daicho.com/breeder/56nichi.html)
