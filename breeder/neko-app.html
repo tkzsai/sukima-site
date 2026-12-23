@@ -38,74 +38,43 @@
   .docs li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px;font-size:15px;line-height:1.7}
   .tag{display:inline-block;margin-left:8px;padding:0 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700}
   .tag.plus{background:#FBEFD9;color:#7A4B00}
+  .lead{font-size:16.5px;margin:0 0 12px}
+  .act{text-align:center;margin:18px 0}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+  .shot{margin:0}.shot img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+  .shot figcaption{font-size:13px;color:var(--sub);text-align:center;margin-top:4px;line-height:1.5}
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px}
+  summary{font-weight:700;cursor:pointer}details p{margin:8px 0 0}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "猫だけでも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。登録のはじめに猫を選べば、猫の基準で確かめます。"}}, {"@type": "Question", "name": "猫が10頭を超えたらどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "11頭目からはPlusが必要です。販売・譲渡した子や、お別れした子は頭数に数えません。貸し出し中の子は数えます。"}}, {"@type": "Question", "name": "子猫の体重も記録できますか？", "acceptedAnswer": {"@type": "Answer", "text": "体重・写真・メモは無料で記録できます。体重のグラフはPlusの機能です。"}}, {"@type": "Question", "name": "血統表は作れますか？", "acceptedAnswer": {"@type": "Answer", "text": "Plusで、3代の血統表をPDFにできます。団体が発行する血統書の代わりになるものではありません。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "猫だけでも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。犬と猫の両方がいる場合も、1つのアプリで使えます。"}}, {"@type": "Question", "name": "10頭を超えたら？", "acceptedAnswer": {"@type": "Answer", "text": "11頭目から、月980円または年7,800円のPlusが必要です（年額プランは最初の6か月無料）。販売・譲渡した子や、お別れした子は数えません。"}}, {"@type": "Question", "name": "スタッフと一緒に使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "複数の端末での同時共有はできません。Android版は2027年2月に公開予定です。"}}, {"@type": "Question", "name": "猫の決まりごとを知りたい", "acceptedAnswer": {"@type": "Answer", "text": "交配の年齢・頭数の上限・ケージの決まりにまとめています。"}}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap"><a class="logo" href="./">すきま台帳</a></div></header>
 <main class="wrap">
 <article>
-  <h1>猫ブリーダー向けの帳簿アプリ：<wbr>すきま台帳 犬猫ブリーダー</h1>
-  <div class="meta">猫のブリーダー（第一種動物取扱業者）向け ／ 運営：Sukima Works ／ 2026年12月時点（版1.0）</div>
-  <div class="summary"><strong>先に答え</strong>
-    <ul>
-      <li>猫ブリーダーに必要な帳簿・繁殖台帳・点検台帳・定期報告の届出書・販売時の説明書を、iPhone・iPadで作れます。</li>
-      <li>交配は、犬ではなく猫の基準で確かめます。</li>
-      <li>今いる子10頭までは無料です。お客様と動物の情報は、サーバーに預けません。</li>
-    </ul>
-  </div>
+  <h1>猫ブリーダーの帳簿を、<wbr>スマホで。</h1>
+  <p class="lead">「すきま台帳 犬猫ブリーダー」は、<strong>猫の基準で確かめられる</strong>帳簿アプリです。10頭までは無料で使えます。</p>
+  <div class="shots"><figure class="shot"><img src="img/tile-breeding.jpg" width="720" height="1000" alt="交配と出産予定日" loading="lazy"><figcaption>交配と出産予定日</figcaption></figure><figure class="shot"><img src="img/tile-explain.jpg" width="720" height="1000" alt="お迎えの説明書" loading="lazy"><figcaption>お迎えの説明書</figcaption></figure></div>
 
   <h2>猫のためにしていること</h2>
-  <ul class="docs">
-    <li><strong>猫の基準で交配をチェック</strong><br>お母さんは6歳以下。7歳は、7歳になった時点で出産10回未満と証明できるときだけ。年齢と出産回数を、記録から自動で確かめます。</li>
-    <li><strong>組み合わせの注意</strong><br>折れ耳同士、短足同士、お母さんがB型でお父さんがA型・AB型の組み合わせに注意を出します。法律ではなく、生まれる子の健康のためのお知らせで、記録は止めません。</li>
-    <li><strong>出産予定日は猫の目安で</strong><br>約65日で計算します。獣医さんの見立てに直せます。</li>
-    <li><strong>きょうだいの見分け</strong><br>子猫はお母さんごとにまとめて表示。首輪の色（12色）でも記録できます。</li>
-    <li><strong>ワクチンはきょうだいまとめて</strong><br>同じ日に打った子を選んで、1回で記録。次の予定も全員に入ります。</li>
-    <li><strong>猫の品種は約40種</strong><br>ひらがなでも探せます。ミックスも入力できます。</li>
-  </ul>
-
-  <h2>子猫が生まれてから、お迎えまで</h2>
-  <ol>
-    <li><strong>出産を記録</strong>：生まれた子をまとめて登録。品種・生まれた日・親は自動で入り、繁殖台帳にも残ります</li>
-    <li><strong>毎日の点検</strong>：異常がなければ「いつもどおり」を1回。気になる子は写真つきで残せます</li>
-    <li><strong>期限のお知らせ</strong>：ワクチン・健康診断・マイクロチップの期限を、7日前と当日にお知らせ（通知をオンにした場合）</li>
-    <li><strong>お迎えの日</strong>：生後56日を過ぎているか、マイクロチップの登録が済んでいるかを確認。18項目の説明書を作り、その場でいただいた手書きのサインと一緒にPDFで残せます</li>
-    <li><strong>年に1度の定期報告</strong>：猫の頭数を帳簿から集計し、届出書のPDFに。提出はご自身で行います</li>
-  </ol>
-  <p>猫の頭数の上限やケージの決まりは、<a href="neko-breeder.html">猫ブリーダーの帳簿と決まりごと</a>で説明しています。</p>
-
-  <h2>すきま台帳 犬猫ブリーダーなら</h2>
-  <p>猫だけの猫舎でも、犬と猫の両方がいる犬舎・猫舎でも、1つのアプリで使えます。</p>
   <ul>
-    <li><strong>無料</strong>：帳簿・台帳・届出書・説明書の作成、期限のお知らせ、組み合わせの注意</li>
-    <li><strong>Plus（月980円・年7,800円。年額プランは最初の6か月無料）</strong>：11頭以上の登録、きょうだいの体重を比べるグラフ、成長アルバム、血統表（3代）、収支のまとめ</li>
+    <li><strong>交配の年齢と出産回数を、猫の基準で自動チェック</strong></li>
+    <li><strong>折れ耳同士・短足同士・血液型</strong>の組み合わせに注意</li>
+    <li><strong>子猫のワクチンは、きょうだいまとめて</strong>1回で記録</li>
+    <li><strong>首輪の色</strong>で子猫を見分けて記録</li>
   </ul>
-  <p>ここまで、法律で必要な機能はすべて無料です（飼養中の10頭まで）。記録はお使いのスマホの中に保存します。お客様と動物の情報は、サーバーに預けません。</p>
 
-  <h2>向かない場合</h2>
-  <ul>
-    <li>複数の端末やスタッフで、同時に記録したい</li>
-    <li>パソコンで入力したい</li>
-    <li>Androidで今すぐ使いたい（2027年2月に公開予定です）</li>
-  </ul>
+  <h2>すきま台帳 犬猫ブリーダーで作れる書類</h2>
+  <p>帳簿、繁殖台帳、点検台帳、定期報告の届出書、販売時の説明書（18項目）。どれも無料で、PDFにできます。</p>
+  <p>お客様と動物の情報は、サーバーに預けません。</p>
 
   <h2>よくある質問</h2>
-  <h3>猫だけでも使えますか？</h3>
-  <p>はい。登録のはじめに猫を選べば、猫の基準で確かめます。</p>
-  <h3>猫が10頭を超えたらどうなりますか？</h3>
-  <p>11頭目からはPlusが必要です。販売・譲渡した子や、お別れした子は頭数に数えません。貸し出し中の子は数えます。</p>
-  <h3>子猫の体重も記録できますか？</h3>
-  <p>体重・写真・メモは無料で記録できます。体重のグラフはPlusの機能です。</p>
-  <h3>血統表は作れますか？</h3>
-  <p>Plusで、3代の血統表をPDFにできます。団体が発行する血統書の代わりになるものではありません。</p>
-
-  <div class="cta">
-    <p><strong>子猫の記録を、そのまま帳簿と説明書に</strong><br>iPhone・iPad版をApp Storeで公開中。法律で必要な帳簿と書類は、10頭まで無料ですべて作れます。</p>
-    <a class="btn" href="https://apps.apple.com/jp/app/id6840496812" target="_blank" rel="noopener">App Storeで無料ダウンロード</a>
-    <a class="btn ghost" href="app.html">料金と使える端末を見る</a>
-  </div>
-  <p class="note">法令に関する確認は、記録をもとにした目安です。最後の確認は、登録している自治体の案内で行ってください。届出の作成・提出の代行は行いません。</p>
+  <details><summary>猫だけでも使えますか？</summary><p>はい。犬と猫の両方がいる場合も、1つのアプリで使えます。</p></details>
+  <details><summary>10頭を超えたら？</summary><p>11頭目から、月980円または年7,800円のPlusが必要です（年額プランは最初の6か月無料）。販売・譲渡した子や、お別れした子は数えません。</p></details>
+  <details><summary>スタッフと一緒に使えますか？</summary><p>複数の端末での同時共有はできません。Android版は2027年2月に公開予定です。</p></details>
+  <details><summary>猫の決まりごとを知りたい</summary><p><a href="neko-breeder.html">交配の年齢・頭数の上限・ケージの決まり</a>にまとめています。</p></details>
+  <p class="act"><a class="btn" href="https://apps.apple.com/jp/app/id6840496812" target="_blank" rel="noopener">App Storeで無料ダウンロード</a></p>
+  <p class="note">2026年12月時点（版1.0）。法令の確認は記録をもとにした目安です。最後は登録している自治体の案内で確かめてください。 ／ <a href="app.html">料金・使える端末</a></p>
 </article>
 </main>
 <footer><div class="wrap"><a href="./">すきま台帳 トップへ</a> ／ <a href="terms.html">利用規約</a> ／ <a href="privacy.html">プライバシーポリシー</a></div></footer>
