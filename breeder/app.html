@@ -34,6 +34,10 @@
   .tablewrap{overflow-x:auto}
   footer{padding:28px 0;color:var(--sub);font-size:13px;border-top:1px solid var(--line)}
   h1,h2,.logo{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-weight:900}
+  .docs{list-style:none;margin:12px 0;padding:0}
+  .docs li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px;font-size:15px;line-height:1.7}
+  .tag{display:inline-block;margin-left:8px;padding:0 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700}
+  .tag.plus{background:#FBEFD9;color:#7A4B00}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "犬と猫の両方に使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。1つのアプリで犬も猫も記録できます。交配の前には、お母さんの年齢と出産回数を、犬・猫それぞれの基準で確かめます。"}}, {"@type": "Question", "name": "毎日の点検はどうやって記録しますか？", "acceptedAnswer": {"@type": "Answer", "text": "異常がない日は「いつもどおり」を1回押すと、清掃・消毒・設備の点検・巡回の4項目と、その日の頭数が記録されます。あとから直すこともできます。"}}, {"@type": "Question", "name": "今の紙やExcelの帳簿から移せますか？", "acceptedAnswer": {"@type": "Answer", "text": "昔の記録は紙やExcelのまま保管し、今いる子だけ登録すれば始められます。Excelの一覧は、CSVに保存し直すと取り込めます。"}}, {"@type": "Question", "name": "年度の途中からでも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えます。その年度の定期報告は、アプリを始める前の分を紙の記録と合わせて数えてください。"}}, {"@type": "Question", "name": "定期報告の提出もできますか？", "acceptedAnswer": {"@type": "Answer", "text": "届出書のPDFを作るところまでです。提出は、ご自身で郵送・窓口・電子申請などで行います。"}}, {"@type": "Question", "name": "スタッフと同時に使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。記録を端末の中に保存するため、複数の端末での同時共有はできません。"}}, {"@type": "Question", "name": "スマホを変えるときはどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "iCloudにサインインしていれば、ご自身のiCloud Driveに1日1回、自動でバックアップします。新しいiPhoneでは、そのバックアップから戻せます。"}}, {"@type": "Question", "name": "やめたら記録はどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "Plusを解約しても記録は消えず、台帳も出せます。書き出したPDFやCSVは、そのまま手元に残ります。"}}]}</script>
 </head>
@@ -59,16 +63,15 @@
   </table></div>
 
   <h2>作れる書類</h2>
-  <div class="tablewrap"><table>
-    <tr><th>書類</th><th>内容</th><th>料金</th></tr>
-    <tr><td>動物に関する帳簿</td><td>1頭ごとの帳簿。PDFとCSV（Excel用）</td><td>無料</td></tr>
-    <tr><td>繁殖実施状況記録台帳</td><td>交配と出産の記録から作成。PDF</td><td>無料</td></tr>
-    <tr><td>点検状況記録台帳</td><td>毎日の点検から、月ごとに作成。PDF</td><td>無料</td></tr>
-    <tr><td>定期報告の届出書</td><td>様式第11の2の項目どおり。犬・猫の頭数を帳簿から集計。PDF</td><td>無料</td></tr>
-    <tr><td>販売時の説明書</td><td>18項目。お客様の手書きサインと一緒に残せる。PDF</td><td>無料</td></tr>
-    <tr><td>立入検査セット</td><td>帳簿・繁殖台帳・点検台帳・前の年度の定期報告の集計を1つのPDFに</td><td>無料</td></tr>
-    <tr><td>成長アルバム・血統表（3代）・収支のまとめ</td><td>PDF（収支はCSVも）</td><td>Plus</td></tr>
-  </table></div>
+  <ul class="docs">
+    <li><strong>動物に関する帳簿</strong><span class="tag">無料</span><br>1頭ごとの帳簿。PDFとCSV（Excel用）</li>
+    <li><strong>繁殖実施状況記録台帳</strong><span class="tag">無料</span><br>交配と出産の記録から作成。PDF</li>
+    <li><strong>点検状況記録台帳</strong><span class="tag">無料</span><br>毎日の点検から、月ごとに作成。PDF</li>
+    <li><strong>定期報告の届出書</strong><span class="tag">無料</span><br>様式第11の2の項目どおり。犬・猫の頭数を帳簿から集計。PDF</li>
+    <li><strong>販売時の説明書</strong><span class="tag">無料</span><br>18項目。お客様の手書きサインと一緒に残せる。PDF</li>
+    <li><strong>立入検査セット</strong><span class="tag">無料</span><br>帳簿・繁殖台帳・点検台帳・前の年度の定期報告の集計を1つのPDFに</li>
+    <li><strong>成長アルバム・血統表（3代）・収支のまとめ</strong><span class="tag plus">Plus</span><br>PDF（収支はCSVも）</li>
+  </ul>
   <p>無料で使えるのは、今いる子が10頭までの場合です。11頭以上の登録と、体重のグラフもPlusで使えます。</p>
 
   <h2>向いている方</h2>
